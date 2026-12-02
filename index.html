@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NASA EYES TO THE SKY: DEEP-SPACE EXPLORER</title>
+    <title>NASA EYES TO THE SKY: DEEP-SPACE EXPLORER PRO</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter, Orbitron, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --hud-bg: rgba(7, 13, 25, 0.78);
@@ -49,36 +49,41 @@
         /* Sci-Fi Glass Panel */
         .hud-panel {
             background: var(--hud-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--hud-border);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            box-shadow: 0 10px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
         }
 
         .hud-btn {
-            background: rgba(15, 23, 42, 0.8);
+            background: rgba(15, 23, 42, 0.82);
             border: 1px solid rgba(56, 189, 248, 0.3);
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .hud-btn:hover {
             background: rgba(56, 189, 248, 0.18);
-            border-color: rgba(56, 189, 248, 0.8);
-            box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+            border-color: rgba(56, 189, 248, 0.85);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .hud-btn:active {
+            transform: translateY(0);
         }
 
         .hud-btn.active {
-            background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(56, 189, 248, 0.18));
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.38), rgba(56, 189, 248, 0.18));
             border-color: #38bdf8;
             color: #ffffff;
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
         }
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
         ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.4); border-radius: 99px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.7); }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.75); }
 
         /* Custom Range Slider */
         input[type="range"] {
@@ -100,11 +105,15 @@
             cursor: pointer;
             box-shadow: 0 0 10px #38bdf8;
             border: 2px solid #fff;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
         }
 
         /* Lobby Title Glow */
         .title-glow {
-            text-shadow: 0 0 25px rgba(56, 189, 248, 0.65), 0 0 60px rgba(99, 102, 241, 0.35);
+            text-shadow: 0 0 28px rgba(56, 189, 248, 0.7), 0 0 70px rgba(99, 102, 241, 0.45);
         }
 
         /* Astronaut Visor Overlay */
@@ -122,22 +131,78 @@
 
         /* Collapsible Panel Transitions */
         .panel-collapsed {
-            transform: translateX(-110%);
+            transform: translateX(-115%);
             opacity: 0;
             pointer-events: none;
         }
         .panel-right-collapsed {
-            transform: translateX(110%);
+            transform: translateX(115%);
             opacity: 0;
             pointer-events: none;
         }
 
-        /* Pulse animation */
-        @keyframes scanPulse {
-            0%, 100% { opacity: 0.5; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.08); }
+        /* HUD Entry Cascade */
+        .hud-enter-top { animation: slideDownFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .hud-enter-left { animation: slideLeftFade 0.7s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .hud-enter-right { animation: slideRightFade 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .hud-enter-bottom { animation: slideUpFade 0.7s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        @keyframes slideDownFade {
+            from { opacity: 0; transform: translateY(-22px); }
+            to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes slideLeftFade {
+            from { opacity: 0; transform: translateX(-28px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideRightFade {
+            from { opacity: 0; transform: translateX(28px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translate(-50%, 24px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        /* Radar & Hologram Rings */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes scanPulse {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.06); }
+        }
+        @keyframes scanLineMove {
+            0% { top: -10%; opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { top: 110%; opacity: 0; }
+        }
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-2px, 1.5px); }
+            40% { transform: translate(2px, -1.5px); }
+            60% { transform: translate(-1.5px, -1px); }
+            80% { transform: translate(1.5px, 2px); }
+        }
+
+        .spin-slow { animation: spinSlow 24s linear infinite; }
+        .spin-reverse { animation: spinReverse 16s linear infinite; }
         .animate-scan { animation: scanPulse 2s infinite ease-in-out; }
+        .scan-beam { animation: scanLineMove 2.8s linear infinite; }
+        .warp-shake { animation: screenShake 0.14s infinite; }
+
+        /* Dropzone highlight */
+        .drop-active {
+            border-color: #38bdf8 !important;
+            background: rgba(56, 189, 248, 0.16) !important;
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.4) inset !important;
+        }
     </style>
 </head>
 <body class="relative w-full h-full overflow-hidden">
@@ -146,59 +211,193 @@
     <canvas id="space-canvas" class="block w-full h-full cursor-grab active:cursor-grabbing"></canvas>
 
     <!-- =========================================================
-         1. ATMOSPHERIC LOBBY SCREEN
+         HOVER TOOLTIP ON SPACE CANVAS (For Planets & Asteroids)
          ========================================================= -->
-    <div id="lobby-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm transition-opacity duration-700">
-        <div class="max-w-3xl w-full hud-panel rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
-            <!-- Decorative corner accents -->
-            <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-sky-400/60 rounded-tl-3xl pointer-events-none"></div>
-            <div class="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-sky-400/60 rounded-br-3xl pointer-events-none"></div>
+    <div id="space-tooltip" class="fixed z-30 pointer-events-none hidden hud-panel rounded-xl p-2.5 w-60 transition-opacity duration-150">
+        <div class="flex items-center gap-2.5">
+            <img id="tooltip-thumb" src="" alt="" class="w-12 h-12 rounded-lg object-cover border border-sky-400/50 bg-slate-900 flex-shrink-0">
+            <div class="min-w-0 flex-1">
+                <div id="tooltip-badge" class="text-[9px] font-mono-tech uppercase tracking-wider text-sky-400 truncate">THIÊN THỂ</div>
+                <div id="tooltip-name" class="font-orbitron text-xs font-bold text-white truncate">Ceres</div>
+                <div id="tooltip-meta" class="text-[10px] font-mono-tech text-slate-300 truncate">2.77 AU • Nhấp để khám phá</div>
+            </div>
+        </div>
+    </div>
 
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-xs font-mono-tech tracking-widest mb-4">
+    <!-- =========================================================
+         1. ATMOSPHERIC LOBBY SCREEN (WITH PRE-FLIGHT DIAGNOSTICS)
+         ========================================================= -->
+    <div id="lobby-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-slate-950/50 backdrop-blur-[3px] transition-all duration-700 overflow-y-auto">
+        <!-- Decorative Orbital Radar Rings behind Lobby Card -->
+        <div class="pointer-events-none fixed inset-0 flex items-center justify-center overflow-hidden opacity-30">
+            <div class="w-[540px] h-[540px] rounded-full border border-sky-500/25 border-dashed spin-slow"></div>
+            <div class="absolute w-[740px] h-[740px] rounded-full border border-indigo-400/20 spin-reverse"></div>
+        </div>
+
+        <div class="max-w-3xl w-full hud-panel rounded-3xl p-6 sm:p-9 text-center relative overflow-hidden my-auto">
+            <!-- Corner HUD Brackets -->
+            <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-sky-400/70 rounded-tl-3xl pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-sky-400/70 rounded-tr-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-sky-400/70 rounded-bl-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-sky-400/70 rounded-br-3xl pointer-events-none"></div>
+
+            <!-- Live DSN Status Ticker -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-[11px] font-mono-tech tracking-widest mb-4">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                NASA SPACE APPS • EMBIGGEN YOUR EYES EDITION
+                NASA SPACE APPS • DEEP-SPACE EXPLORER PRO
             </div>
 
-            <h1 class="font-orbitron text-3xl sm:text-5xl font-black tracking-wider text-white title-glow mb-2">
+            <h1 class="font-orbitron text-3xl sm:text-5xl font-black tracking-wider text-white title-glow mb-1.5">
                 NASA EYES TO THE SKY
             </h1>
-            <p class="font-orbitron text-sm sm:text-lg text-sky-300 tracking-[0.25em] mb-5">
-                DEEP-SPACE EXPLORER
+            <p class="font-orbitron text-xs sm:text-base text-sky-300 tracking-[0.28em] mb-4">
+                DEEP-SPACE &amp; ASTEROID ARCHIVE EDITION
             </p>
 
-            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-6">
-                Khám phá 5 hệ sao kỳ vĩ, mô phỏng quỹ đạo tàu vũ trụ Delta-v, bẻ cong lưới không-thời gian, bước vào chế độ Phi hành gia EVA và soi bề mặt hành tinh với kính hiển vi Gigapixel 50x.
+            <p class="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed mb-5">
+                Khám phá 5 hệ sao kỳ vĩ, tương tác trực tiếp với hàng trăm tiểu hành tinh kèm kho ảnh thực tế tùy biến, mô phỏng quỹ đạo Delta-v, bẻ cong không-thời gian và soi bề mặt Gigapixel 50x.
             </p>
 
-            <!-- Quick Mode Selector -->
-            <div class="mb-6">
-                <div class="text-xs font-mono-tech text-slate-400 uppercase tracking-widest mb-2">Chọn chế độ khởi đầu</div>
-                <div class="flex flex-wrap justify-center gap-2" id="lobby-mode-buttons">
-                    <button data-mode="explore" class="lobby-mode-btn hud-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">🔭 Khám phá</button>
-                    <button data-mode="launch" class="lobby-mode-btn hud-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">🚀 Phóng tàu Delta-v</button>
-                    <button data-mode="compare" class="lobby-mode-btn hud-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">⚡ Ánh sáng & Kích thước</button>
-                    <button data-mode="sandbox" class="lobby-mode-btn hud-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">☄️ Sandbox Sao chổi</button>
-                    <button data-mode="eva" class="lobby-mode-btn hud-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">👨‍🚀 Phi hành gia EVA</button>
+            <!-- Quick Pre-Flight Telemetry Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5 text-[10px] font-mono-tech text-left">
+                <div class="bg-slate-900/75 border border-sky-500/25 rounded-xl px-3 py-2">
+                    <div class="text-slate-400">HỆ SAO DỮ LIỆU</div>
+                    <div class="text-emerald-400 font-semibold">● 5 HỆ SẴN SÀNG</div>
+                </div>
+                <div class="bg-slate-900/75 border border-sky-500/25 rounded-xl px-3 py-2">
+                    <div class="text-slate-400">VÀNH ĐAI TIỂU HÀNH TINH</div>
+                    <div class="text-sky-300 font-semibold">● 150+ MỤC TIÊU</div>
+                </div>
+                <div class="bg-slate-900/75 border border-sky-500/25 rounded-xl px-3 py-2">
+                    <div class="text-slate-400">LƯU TRỮ ẢNH THỰC TẾ</div>
+                    <div id="lobby-saved-count" class="text-amber-300 font-semibold">● ĐÃ ĐỒNG BỘ</div>
+                </div>
+                <div class="bg-slate-900/75 border border-sky-500/25 rounded-xl px-3 py-2">
+                    <div class="text-slate-400">ĐỘNG CƠ WARP</div>
+                    <div class="text-purple-300 font-semibold">● CHỜ KÍCH HOẠT</div>
                 </div>
             </div>
 
-            <!-- Audio / Voice Toggles -->
-            <div class="flex flex-wrap items-center justify-center gap-4 mb-7 text-xs sm:text-sm">
-                <label class="flex items-center gap-2 cursor-pointer bg-slate-900/70 px-3.5 py-2 rounded-xl border border-slate-700/70">
+            <!-- Select Starting Star System + Vessel Callsign -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-left">
+                <div class="bg-slate-900/65 border border-slate-700/70 rounded-2xl p-3">
+                    <label class="block text-[10px] font-mono-tech text-sky-400 uppercase tracking-wider mb-1.5">Điểm đến khởi hành</label>
+                    <select id="lobby-system-select" class="w-full bg-slate-950/90 border border-sky-500/35 rounded-xl px-3 py-2 text-xs text-sky-100 outline-none focus:border-sky-400">
+                        <option value="solar">☀️ Hệ Mặt Trời &amp; Vành đai Tiểu hành tinh</option>
+                        <option value="trappist">🔴 TRAPPIST-1 (7 Ngoại hành tinh)</option>
+                        <option value="centauri">✨ Alpha &amp; Proxima Centauri</option>
+                        <option value="kepler186">🌍 Kepler-186 (Vùng sống Goldilocks)</option>
+                        <option value="sgra">🕳️ Sagittarius A* (Hố đen trung tâm)</option>
+                    </select>
+                </div>
+                <div class="bg-slate-900/65 border border-slate-700/70 rounded-2xl p-3">
+                    <label class="block text-[10px] font-mono-tech text-sky-400 uppercase tracking-wider mb-1.5">Tàu thăm dò chỉ huy</label>
+                    <select id="lobby-ship-select" class="w-full bg-slate-950/90 border border-sky-500/35 rounded-xl px-3 py-2 text-xs text-sky-100 outline-none focus:border-sky-400">
+                        <option value="ARTEMIS-IX">🛸 Tàu thám hiểm ARTEMIS-IX</option>
+                        <option value="VOYAGER-HYPER">🛰️ Tàu viễn thám VOYAGER-HYPER</option>
+                        <option value="OSIRIS-REX">☄️ Tàu săn tiểu hành tinh OSIRIS-APEX</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Quick Mode Selector -->
+            <div class="mb-5">
+                <div class="text-[11px] font-mono-tech text-slate-400 uppercase tracking-widest mb-2">Chọn chế độ khởi đầu</div>
+                <div class="flex flex-wrap justify-center gap-2" id="lobby-mode-buttons">
+                    <button data-mode="explore" class="lobby-mode-btn hud-btn active px-3.5 py-2 rounded-xl text-xs font-medium">🔭 Khám phá</button>
+                    <button data-mode="launch" class="lobby-mode-btn hud-btn px-3.5 py-2 rounded-xl text-xs font-medium">🚀 Phóng tàu Delta-v</button>
+                    <button data-mode="compare" class="lobby-mode-btn hud-btn px-3.5 py-2 rounded-xl text-xs font-medium">⚡ Ánh sáng &amp; Kích thước</button>
+                    <button data-mode="sandbox" class="lobby-mode-btn hud-btn px-3.5 py-2 rounded-xl text-xs font-medium">☄️ Sandbox Sao chổi</button>
+                    <button data-mode="eva" class="lobby-mode-btn hud-btn px-3.5 py-2 rounded-xl text-xs font-medium">👨‍🚀 Phi hành gia EVA</button>
+                </div>
+            </div>
+
+            <!-- Audio / Voice / Cinematic Toggles -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-6 text-xs">
+                <label class="flex items-center gap-2 cursor-pointer bg-slate-900/75 px-3 py-2 rounded-xl border border-slate-700/70 hover:border-sky-500/40 transition-colors">
                     <input type="checkbox" id="lobby-audio-toggle" checked class="accent-sky-400 w-4 h-4">
-                    <span>🔊 Âm thanh vũ trụ (Web Audio)</span>
+                    <span>🔊 Âm thanh vũ trụ</span>
                 </label>
-                <label class="flex items-center gap-2 cursor-pointer bg-slate-900/70 px-3.5 py-2 rounded-xl border border-slate-700/70">
+                <label class="flex items-center gap-2 cursor-pointer bg-slate-900/75 px-3 py-2 rounded-xl border border-slate-700/70 hover:border-sky-500/40 transition-colors">
                     <input type="checkbox" id="lobby-voice-toggle" checked class="accent-sky-400 w-4 h-4">
-                    <span>🎙️ Giọng nói thuyết minh huyền bí</span>
+                    <span>🎙️ Giọng thuyết minh</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer bg-slate-900/75 px-3 py-2 rounded-xl border border-slate-700/70 hover:border-sky-500/40 transition-colors">
+                    <input type="checkbox" id="lobby-warp-toggle" checked class="accent-sky-400 w-4 h-4">
+                    <span>✨ Hiệu ứng phóng Warp</span>
                 </label>
             </div>
 
             <!-- Launch Button -->
-            <button id="btn-start-journey" class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-orbitron font-bold text-base sm:text-lg tracking-wider text-white bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 shadow-[0_0_30px_rgba(56,189,248,0.5)] hover:shadow-[0_0_45px_rgba(56,189,248,0.8)] transition-all duration-300 transform hover:scale-105 cursor-pointer">
-                <span>BẮT ĐẦU HÀNH TRÌNH</span>
+            <button id="btn-start-journey" class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-orbitron font-bold text-sm sm:text-base tracking-wider text-white bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 shadow-[0_0_32px_rgba(56,189,248,0.55)] hover:shadow-[0_0_50px_rgba(56,189,248,0.85)] transition-all duration-300 transform hover:scale-[1.03] cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                <span>KÍCH HOẠT HÀNH TRÌNH KHÁM PHÁ</span>
                 <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
             </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         1B. PRE-JOURNEY LAUNCH & HYPERSPACE WARP OVERLAY
+         ========================================================= -->
+    <div id="launch-sequence-overlay" class="fixed inset-0 z-50 hidden pointer-events-auto flex flex-col items-center justify-center p-6">
+        <!-- Radial Vignette Flash -->
+        <div id="warp-flash" class="fixed inset-0 bg-sky-300/0 pointer-events-none transition-colors duration-300"></div>
+
+        <!-- Holographic Pre-Flight Console -->
+        <div id="preflight-console" class="relative max-w-lg w-full hud-panel rounded-3xl p-6 sm:p-8 text-center border-sky-400/50 shadow-[0_0_60px_rgba(56,189,248,0.3)] overflow-hidden">
+            <div class="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-sky-400 to-transparent opacity-60 scan-beam pointer-events-none"></div>
+
+            <div class="flex items-center justify-between text-[10px] font-mono-tech text-sky-400 uppercase tracking-widest mb-4">
+                <span id="prep-ship-label">VESSEL: ARTEMIS-IX</span>
+                <span id="prep-phase-badge" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">PRE-FLIGHT CHECK</span>
+            </div>
+
+            <!-- Countdown Ring -->
+            <div class="relative w-32 h-32 mx-auto mb-5 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-2 border-dashed border-sky-400/60 spin-slow"></div>
+                <div class="absolute inset-2 rounded-full border-2 border-indigo-400/40 spin-reverse"></div>
+                <div id="prep-countdown" class="font-orbitron text-4xl font-black text-white title-glow">T-3</div>
+            </div>
+
+            <h2 id="prep-status-title" class="font-orbitron text-lg font-bold text-sky-200 tracking-wider mb-3">
+                ĐANG KHỞI ĐỘNG HỆ THỐNG ĐỊNH VỊ
+            </h2>
+
+            <!-- Diagnostic Checklist -->
+            <div id="prep-checklist" class="space-y-2 text-left text-xs font-mono-tech bg-slate-950/70 rounded-2xl p-4 border border-slate-800 mb-5">
+                <div data-check="0" class="prep-item flex items-center justify-between text-slate-400 transition-colors">
+                    <span>01. Lò phản ứng lượng tử &amp; Động cơ đẩy</span>
+                    <span class="status-tag text-amber-400">ĐANG KIỂM TRA...</span>
+                </div>
+                <div data-check="1" class="prep-item flex items-center justify-between text-slate-400 transition-colors">
+                    <span>02. Cảm biến quang phổ &amp; Kính Gigapixel 50x</span>
+                    <span class="status-tag text-slate-500">CHỜ</span>
+                </div>
+                <div data-check="2" class="prep-item flex items-center justify-between text-slate-400 transition-colors">
+                    <span>03. Đồng bộ tọa độ Vành đai Tiểu hành tinh</span>
+                    <span class="status-tag text-slate-500">CHỜ</span>
+                </div>
+                <div data-check="3" class="prep-item flex items-center justify-between text-slate-400 transition-colors">
+                    <span>04. Khóa mục tiêu bước nhảy Warp</span>
+                    <span class="status-tag text-slate-500">CHỜ</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-sky-500/30 mb-4">
+                <div id="prep-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 transition-all duration-300"></div>
+            </div>
+
+            <button id="btn-skip-launch" class="text-[11px] font-mono-tech text-slate-400 hover:text-sky-300 underline cursor-pointer">
+                Bỏ qua hiệu ứng chuẩn bị ⏭️
+            </button>
+        </div>
+
+        <!-- Hyperspace Banner shown during Warp Tunnel -->
+        <div id="warp-tunnel-banner" class="hidden text-center pointer-events-none">
+            <div class="font-mono-tech text-xs tracking-[0.35em] text-cyan-300 uppercase mb-2 animate-pulse">HYPERSPACE JUMP ENGAGED</div>
+            <div id="warp-dest-title" class="font-orbitron text-2xl sm:text-4xl font-black text-white title-glow">TIẾN VÀO HỆ MẶT TRỜI</div>
         </div>
     </div>
 
@@ -221,9 +420,9 @@
          3. MAIN HUD (TOP BAR, LEFT PANEL, RIGHT PANEL, BOTTOM BAR)
          ========================================================= -->
     <div id="main-hud" class="fixed inset-0 z-20 pointer-events-none hidden">
-        
+
         <!-- TOP BAR -->
-        <header class="pointer-events-auto absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+        <header id="hud-topbar" class="pointer-events-auto absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
             <!-- Brand + System Switcher -->
             <div class="hud-panel rounded-2xl px-3 py-2 flex items-center gap-2 sm:gap-3">
                 <button id="btn-toggle-left" title="Thu gọn/Mở bảng điều khiển trái" class="hud-btn p-2 rounded-xl text-sky-300">
@@ -237,7 +436,7 @@
                 <select id="system-selector" class="bg-slate-900/90 text-sky-200 text-xs sm:text-sm font-medium px-2.5 py-1.5 rounded-xl border border-sky-500/40 outline-none focus:border-sky-400 cursor-pointer">
                     <option value="solar">☀️ Hệ Mặt Trời (Solar System)</option>
                     <option value="trappist">🔴 TRAPPIST-1 (7 Ngoại hành tinh)</option>
-                    <option value="centauri">✨ Alpha & Proxima Centauri</option>
+                    <option value="centauri">✨ Alpha &amp; Proxima Centauri</option>
                     <option value="kepler186">🌍 Kepler-186 (Vùng sống)</option>
                     <option value="sgra">🕳️ Sagittarius A* (Hố đen S-Stars)</option>
                 </select>
@@ -267,12 +466,12 @@
 
         <!-- LEFT SIDEBAR: MODE CONTROLS & OVERLAYS -->
         <aside id="left-panel" class="pointer-events-auto absolute top-20 left-3 w-72 sm:w-80 max-h-[calc(100vh-11rem)] overflow-y-auto hud-panel rounded-2xl p-4 transition-all duration-300 space-y-4">
-            
+
             <!-- Visual Overlays -->
             <div>
                 <div class="text-[11px] font-mono-tech uppercase tracking-wider text-sky-400 mb-2 flex items-center justify-between">
                     <span>Lớp phủ trực quan</span>
-                    <button id="btn-reset-camera" class="text-[10px] text-slate-300 hover:text-sky-300 underline">Đặt lại góc nhìn</button>
+                    <button id="btn-reset-camera" class="text-[10px] text-slate-300 hover:text-sky-300 underline cursor-pointer">Đặt lại góc nhìn</button>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <button id="toggle-grid" class="hud-btn active px-2.5 py-2 rounded-xl text-xs text-left flex items-center gap-1.5">
@@ -293,15 +492,26 @@
             <hr class="border-slate-700/60">
 
             <!-- DYNAMIC MODE PANEL CONTENT -->
-            
+
             <!-- MODE 1: EXPLORE -->
             <div id="panel-mode-explore" class="mode-panel space-y-3">
                 <div class="text-xs font-orbitron text-sky-300">🔭 CHẾ ĐỘ KHÁM PHÁ</div>
                 <p class="text-xs text-slate-300 leading-relaxed">
-                    Nhấp vào bất kỳ ngôi sao, hành tinh hoặc tiểu hành tinh nào để khóa camera, xem thông số vật lý thiên văn và mở trình soi <b>Deep-Zoom 50x</b>.
+                    Nhấp vào ngôi sao, hành tinh hoặc <b>bất kỳ tiểu hành tinh nào</b> trên vành đai để khóa camera, xem hình ảnh thực tế và mở kính hiển vi <b>Deep-Zoom 50x</b>.
                 </p>
-                <div class="text-[11px] font-mono-tech text-slate-400 uppercase mt-2">Danh sách thiên thể</div>
-                <div id="explore-body-list" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
+
+                <!-- Filter Tabs for Celestial Bodies & Asteroids -->
+                <div class="flex gap-1 bg-slate-950/70 p-1 rounded-xl border border-slate-800 text-[11px]">
+                    <button data-filter="all" class="body-filter-btn flex-1 py-1 rounded-lg bg-sky-500/25 text-sky-200 font-medium">Tất cả</button>
+                    <button data-filter="major" class="body-filter-btn flex-1 py-1 rounded-lg text-slate-400 hover:text-white">Hành tinh</button>
+                    <button data-filter="asteroid" class="body-filter-btn flex-1 py-1 rounded-lg text-slate-400 hover:text-white">☄️ Tiểu hành tinh</button>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] font-mono-tech text-slate-400 uppercase mt-1">
+                    <span>Danh sách thiên thể</span>
+                    <span id="explore-list-count" class="text-sky-400">0</span>
+                </div>
+                <div id="explore-body-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></div>
             </div>
 
             <!-- MODE 2: SPACECRAFT LAUNCH (DELTA-V) -->
@@ -331,7 +541,7 @@
                         <input type="range" id="launch-dv" min="1.0" max="15.0" step="0.1" value="4.2" class="w-full">
                     </div>
                     <div class="flex gap-2 pt-1">
-                        <button id="btn-launch-craft" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold shadow-lg">🚀 PHÓNG TÀU</button>
+                        <button id="btn-launch-craft" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold shadow-lg cursor-pointer">🚀 PHÓNG TÀU</button>
                         <button id="btn-clear-crafts" class="hud-btn px-3 py-2 rounded-xl text-slate-300">Xóa</button>
                     </div>
                 </div>
@@ -349,7 +559,7 @@
 
             <!-- MODE 3: LIGHT-SIGNAL & SIZE COMPARISON -->
             <div id="panel-mode-compare" class="mode-panel hidden space-y-3">
-                <div class="text-xs font-orbitron text-sky-300">⚡ ÁNH SÁNG & KÍCH THƯỚC</div>
+                <div class="text-xs font-orbitron text-sky-300">⚡ ÁNH SÁNG &amp; KÍCH THƯỚC</div>
                 <div class="space-y-2 text-xs">
                     <div>
                         <label class="text-slate-400 block mb-1">Thiên thể A:</label>
@@ -359,7 +569,7 @@
                         <label class="text-slate-400 block mb-1">Thiên thể B:</label>
                         <select id="compare-body-b" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-slate-200"></select>
                     </div>
-                    <button id="btn-fire-light" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold shadow-lg">
+                    <button id="btn-fire-light" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold shadow-lg cursor-pointer">
                         ⚡ BẮN TIA SÁNG (c = 299,792 km/s)
                     </button>
                 </div>
@@ -426,7 +636,7 @@
                         <div class="flex justify-between mb-1"><span class="text-emerald-300">Dưỡng khí Oxy (O₂)</span><span id="eva-panel-o2">100%</span></div>
                         <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div id="eva-o2-bar" class="h-full bg-emerald-400 w-full"></div></div>
                     </div>
-                    <button id="btn-eva-refill" class="w-full hud-btn py-1.5 rounded-lg text-[11px] text-emerald-300 border-emerald-500/40">⚡ Nạp đầy Nhiên liệu & Oxy</button>
+                    <button id="btn-eva-refill" class="w-full hud-btn py-1.5 rounded-lg text-[11px] text-emerald-300 border-emerald-500/40">⚡ Nạp đầy Nhiên liệu &amp; Oxy</button>
                 </div>
 
                 <!-- Touch D-Pad for EVA -->
@@ -444,7 +654,7 @@
 
                 <!-- Weight & Jump Calculator -->
                 <div class="bg-slate-950/80 border border-amber-400/30 rounded-xl p-3 space-y-2">
-                    <div class="text-[11px] font-orbitron text-amber-300">⚖️ MÁY TÍNH TRỌNG LƯỢNG & BƯỚC NHẢY</div>
+                    <div class="text-[11px] font-orbitron text-amber-300">⚖️ MÁY TÍNH TRỌNG LƯỢNG &amp; BƯỚC NHẢY</div>
                     <div class="text-[11px] text-slate-400">Thiên thể đang chọn: <span id="calc-body-name" class="text-white font-semibold">Trái Đất</span></div>
                     <div class="flex items-center gap-2 text-xs">
                         <label class="text-slate-300 whitespace-nowrap">Cân nặng (kg):</label>
@@ -464,14 +674,68 @@
             </div>
         </aside>
 
-        <!-- RIGHT SIDEBAR: CELESTIAL BODY INSPECTOR -->
-        <aside id="right-panel" class="pointer-events-auto absolute top-20 right-3 w-72 sm:w-80 max-h-[calc(100vh-11rem)] overflow-y-auto hud-panel rounded-2xl p-4 transition-all duration-300 space-y-3">
+        <!-- RIGHT SIDEBAR: CELESTIAL BODY & ASTEROID INSPECTOR + REAL PHOTO GALLERY -->
+        <aside id="right-panel" class="pointer-events-auto absolute top-20 right-3 w-80 sm:w-[22rem] max-h-[calc(100vh-11rem)] overflow-y-auto hud-panel rounded-2xl p-4 transition-all duration-300 space-y-3">
             <div class="flex items-start justify-between gap-2">
-                <div>
-                    <div id="insp-type" class="text-[10px] font-mono-tech uppercase tracking-widest text-sky-400">HÀNH TINH ĐẤT ĐÁ</div>
-                    <h2 id="insp-name" class="font-orbitron text-lg font-bold text-white">Trái Đất</h2>
+                <div class="min-w-0">
+                    <div id="insp-type" class="text-[10px] font-mono-tech uppercase tracking-widest text-sky-400 truncate">HÀNH TINH ĐẤT ĐÁ</div>
+                    <h2 id="insp-name" class="font-orbitron text-lg font-bold text-white truncate">Trái Đất</h2>
                 </div>
                 <div id="insp-badge" class="w-9 h-9 rounded-full border-2 border-sky-400/60 shadow-lg flex-shrink-0" style="background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8);"></div>
+            </div>
+
+            <!-- REAL IMAGE & CUSTOM MEDIA SHOWCASE CARD -->
+            <div id="insp-media-dropzone" class="relative rounded-2xl overflow-hidden border border-sky-500/35 bg-slate-950/90 group transition-all">
+                <!-- Photo Viewport -->
+                <div class="relative h-44 w-full overflow-hidden bg-slate-950 flex items-center justify-center">
+                    <img id="insp-photo-img" src="" alt="Hình ảnh thiên thể" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-pointer" title="Nhấp để phóng to toàn màn hình">
+                    <!-- Top-Left Source Tag -->
+                    <div id="insp-photo-tag" class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/80 border border-sky-400/40 text-[10px] font-mono-tech text-sky-300 backdrop-blur-sm">
+                        🔭 ẢNH MÔ PHỎNG KÍNH VIỄN VỌNG
+                    </div>
+                    <!-- Top-Right Expand & Delete Buttons -->
+                    <div class="absolute top-2 right-2 flex items-center gap-1">
+                        <button id="btn-insp-fullscreen" class="p-1.5 rounded-lg bg-slate-950/80 hover:bg-sky-500/40 border border-slate-700 text-white text-xs cursor-pointer" title="Xem phóng to">🔍</button>
+                        <button id="btn-insp-del-photo" class="hidden p-1.5 rounded-lg bg-slate-950/80 hover:bg-rose-500/50 border border-rose-500/40 text-rose-300 text-xs cursor-pointer" title="Xóa ảnh tùy chỉnh này">🗑️</button>
+                    </div>
+                    <!-- Carousel Prev / Next -->
+                    <button id="btn-photo-prev" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-950/80 hover:bg-sky-500/50 border border-sky-400/40 text-white text-xs flex items-center justify-center cursor-pointer">◀</button>
+                    <button id="btn-photo-next" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-950/80 hover:bg-sky-500/50 border border-sky-400/40 text-white text-xs flex items-center justify-center cursor-pointer">▶</button>
+                    <!-- Bottom Caption Bar -->
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent px-3 py-2 flex items-center justify-between gap-2">
+                        <span id="insp-photo-caption" class="text-[11px] text-slate-200 truncate">Quan sát quang học độ phân giải cao</span>
+                        <span id="insp-photo-counter" class="text-[10px] font-mono-tech text-sky-300 flex-shrink-0">1 / 1</span>
+                    </div>
+                </div>
+
+                <!-- Quick Insert Real Image Bar -->
+                <div class="p-2.5 bg-slate-900/85 border-t border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <label class="flex-1 hud-btn py-1.5 px-2.5 rounded-xl text-[11px] font-medium text-sky-200 text-center cursor-pointer flex items-center justify-center gap-1.5">
+                            <span>📸 Chèn ảnh từ máy</span>
+                            <input type="file" id="insp-file-upload" accept="image/*" multiple class="hidden">
+                        </label>
+                        <button id="btn-toggle-url-bar" class="hud-btn py-1.5 px-2.5 rounded-xl text-[11px] font-medium text-amber-200 cursor-pointer" title="Chèn ảnh qua đường dẫn URL">
+                            🔗 URL
+                        </button>
+                    </div>
+
+                    <!-- Collapsible URL Input -->
+                    <div id="insp-url-box" class="hidden space-y-1.5 pt-1">
+                        <input type="text" id="insp-url-input" placeholder="Dán URL ảnh thực tế (NASA, Wikimedia...)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px] text-white outline-none focus:border-sky-400">
+                        <div class="flex gap-1.5">
+                            <input type="text" id="insp-caption-input" placeholder="Chú thích ảnh (tùy chọn)..." class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-[11px] text-white outline-none focus:border-sky-400">
+                            <button id="btn-insp-add-url" class="px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-semibold cursor-pointer">Thêm</button>
+                        </div>
+                    </div>
+
+                    <!-- Toggle showing custom image directly on the Space Map -->
+                    <label class="flex items-center justify-between text-[11px] text-slate-300 cursor-pointer pt-0.5">
+                        <span>🛸 Hiển thị ảnh lên bản đồ vũ trụ</span>
+                        <input type="checkbox" id="toggle-canvas-texture" checked class="accent-sky-400 w-3.5 h-3.5">
+                    </label>
+                    <div class="text-[10px] text-slate-500 text-center italic">Mẹo: Kéo thả ảnh trực tiếp vào khung ảnh ở trên</div>
+                </div>
             </div>
 
             <p id="insp-desc" class="text-xs text-slate-300 leading-relaxed">
@@ -503,7 +767,7 @@
                 <span>🔬 DEEP-ZOOM 50x GIGAPIXEL</span>
             </button>
 
-            <button id="btn-unlock-camera" class="w-full hud-btn py-1.5 rounded-xl text-xs text-slate-300">
+            <button id="btn-unlock-camera" class="w-full hud-btn py-1.5 rounded-xl text-xs text-slate-300 cursor-pointer">
                 🔓 Mở khóa Camera
             </button>
         </aside>
@@ -521,7 +785,7 @@
         </div>
 
         <!-- BOTTOM TIME WARP BAR -->
-        <footer class="pointer-events-auto absolute bottom-3 left-1/2 -translate-x-1/2 hud-panel rounded-2xl px-4 py-2 flex items-center gap-3 sm:gap-4 max-w-[95vw]">
+        <footer id="hud-bottombar" class="pointer-events-auto absolute bottom-3 left-1/2 -translate-x-1/2 hud-panel rounded-2xl px-4 py-2 flex items-center gap-3 sm:gap-4 max-w-[95vw]">
             <button id="btn-time-reverse" class="hud-btn px-2.5 py-1.5 rounded-xl text-xs font-mono-tech" title="Đảo ngược thời gian">⏪</button>
             <button id="btn-time-play" class="hud-btn active px-3 py-1.5 rounded-xl text-xs font-mono-tech" title="Tạm dừng / Chạy">⏸️</button>
             <div class="flex items-center gap-2">
@@ -634,7 +898,29 @@
         </div>
     </div>
 
-    <!-- ANNOTATION INPUT MODAL (Replaces prompt()) -->
+    <!-- =========================================================
+         5. FULLSCREEN REAL PHOTO LIGHTBOX MODAL
+         ========================================================= -->
+    <div id="photo-lightbox" class="fixed inset-0 z-50 hidden bg-slate-950/92 backdrop-blur-md flex flex-col items-center justify-center p-4">
+        <div class="max-w-4xl w-full hud-panel rounded-3xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-5 py-3 border-b border-slate-800 flex items-center justify-between gap-3">
+                <div>
+                    <div id="lightbox-subtitle" class="text-[10px] font-mono-tech text-sky-400 uppercase tracking-widest">THƯ VIỆN HÌNH ẢNH THỰC TẾ</div>
+                    <h3 id="lightbox-title" class="font-orbitron text-sm sm:text-base font-bold text-white">Thiên thể</h3>
+                </div>
+                <button id="btn-close-lightbox" class="hud-btn px-3 py-1.5 rounded-xl text-xs font-bold text-rose-300 border-rose-400/40">✕ Đóng</button>
+            </div>
+            <div class="relative flex-1 bg-black flex items-center justify-center overflow-hidden min-h-[280px]">
+                <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[70vh] object-contain">
+            </div>
+            <div class="px-5 py-3 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between text-xs">
+                <span id="lightbox-caption" class="text-slate-200"></span>
+                <span id="lightbox-counter" class="font-mono-tech text-sky-300"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANNOTATION INPUT MODAL -->
     <div id="note-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="hud-panel rounded-2xl p-5 w-full max-w-sm space-y-3">
             <h4 class="font-orbitron text-sm font-bold text-amber-300">📌 THÊM GHI CHÚ KHOA HỌC</h4>
@@ -687,13 +973,12 @@
                 try {
                     const masterGain = this.ctx.createGain();
                     masterGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
-                    masterGain.gain.exponentialRampToValueAtTime(0.08, this.ctx.currentTime + 2.5);
+                    masterGain.gain.exponentialRampToValueAtTime(0.075, this.ctx.currentTime + 2.5);
 
                     const filter = this.ctx.createBiquadFilter();
                     filter.type = 'lowpass';
                     filter.frequency.setValueAtTime(220, this.ctx.currentTime);
 
-                    // Subtle LFO for mysterious breathing space atmosphere
                     const lfo = this.ctx.createOscillator();
                     const lfoGain = this.ctx.createGain();
                     lfo.frequency.value = 0.08;
@@ -716,9 +1001,7 @@
                     masterGain.connect(this.ctx.destination);
                     this.droneNodes.push(lfo, masterGain);
                     this.isDronePlaying = true;
-                } catch (e) {
-                    // Ignore audio autoplay restrictions gracefully
-                }
+                } catch (e) {}
             },
 
             stopAmbientDrone() {
@@ -743,6 +1026,47 @@
                     gain.connect(this.ctx.destination);
                     osc.start();
                     osc.stop(this.ctx.currentTime + duration);
+                } catch (e) {}
+            },
+
+            playWarpJump() {
+                if (!this.audioEnabled || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const sub = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = 'sawtooth';
+                    sub.type = 'sine';
+
+                    osc.frequency.setValueAtTime(85, now);
+                    osc.frequency.exponentialRampToValueAtTime(640, now + 0.85);
+                    osc.frequency.exponentialRampToValueAtTime(110, now + 1.45);
+
+                    sub.frequency.setValueAtTime(45, now);
+                    sub.frequency.exponentialRampToValueAtTime(160, now + 0.9);
+                    sub.frequency.exponentialRampToValueAtTime(38, now + 1.5);
+
+                    const filter = this.ctx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(300, now);
+                    filter.frequency.exponentialRampToValueAtTime(2200, now + 0.85);
+                    filter.frequency.exponentialRampToValueAtTime(240, now + 1.5);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.14, now + 0.7);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
+
+                    osc.connect(filter);
+                    sub.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(now);
+                    sub.start(now);
+                    osc.stop(now + 1.6);
+                    sub.stop(now + 1.6);
                 } catch (e) {}
             },
 
@@ -808,8 +1132,8 @@
                     window.speechSynthesis.cancel();
                     const utter = new SpeechSynthesisUtterance(text);
                     utter.lang = 'vi-VN';
-                    utter.rate = 0.86;  // Slow & mysterious
-                    utter.pitch = 0.72; // Deep voice
+                    utter.rate = 0.88;
+                    utter.pitch = 0.76;
                     utter.volume = 0.9;
                     window.speechSynthesis.speak(utter);
                 } catch (e) {}
@@ -817,24 +1141,28 @@
         };
 
         /* =========================================================
-           2. ASTRONOMICAL DATA FOR 5 STAR SYSTEMS
+           2. ASTRONOMICAL DATA FOR 5 STAR SYSTEMS + NAMED ASTEROIDS
            ========================================================= */
         const STAR_SYSTEMS = {
             solar: {
                 name: 'HỆ MẶT TRỜI • SOLAR SYSTEM',
                 habitableZone: { inner: 165, outer: 225 },
-                hasAsteroidBelt: { inner: 245, outer: 278, count: 140 },
+                hasAsteroidBelt: { inner: 242, outer: 288, count: 145 },
                 bodies: [
                     { id: 'sun', name: 'Mặt Trời', type: 'Ngôi sao lùn vàng (G2V)', isStar: true, color: '#fbbf24', color2: '#ea580c', radius: 34, orbit: 0, speed: 0, mass: 1200, realRadiusKm: 696340, gravity: 274, temp: '5,500 °C', period: '—', au: 0, surfaceType: 'star', desc: 'Ngôi sao trung tâm chiếm 99.86% tổng khối lượng Hệ Mặt Trời, cung cấp năng lượng cho sự sống trên Trái Đất.' },
                     { id: 'mercury', name: 'Sao Thủy', type: 'Hành tinh đất đá', color: '#94a3b8', color2: '#475569', radius: 5.5, orbit: 72, speed: 1.6, mass: 12, realRadiusKm: 2439, gravity: 3.7, temp: '167 °C', period: '88 ngày', au: 0.39, surfaceType: 'crater', desc: 'Hành tinh nhỏ nhất và gần Mặt Trời nhất, bề mặt phủ đầy hố va chạm cổ đại.' },
                     { id: 'venus', name: 'Sao Kim', type: 'Hành tinh đất đá', color: '#fcd34d', color2: '#b45309', radius: 8.5, orbit: 112, speed: 1.15, mass: 25, realRadiusKm: 6051, gravity: 8.87, temp: '464 °C', period: '225 ngày', au: 0.72, surfaceType: 'volcanic', desc: 'Hành tinh nóng nhất Hệ Mặt Trời do hiệu ứng nhà kính cực mạnh từ khí quyển CO₂ dày đặc.' },
                     { id: 'earth', name: 'Trái Đất', type: 'Hành tinh đất đá (Có sự sống)', color: '#38bdf8', color2: '#15803d', radius: 9.5, orbit: 175, speed: 0.9, mass: 32, realRadiusKm: 6371, gravity: 9.81, temp: '15 °C', period: '365.25 ngày', au: 1.0, surfaceType: 'earth', desc: 'Hành tinh xanh nằm gọn trong vùng có thể sống Goldilocks với đại dương nước lỏng và khí quyển giàu oxy.' },
                     { id: 'mars', name: 'Sao Hỏa', type: 'Hành tinh đất đá', color: '#f97316', color2: '#9a3412', radius: 7, orbit: 220, speed: 0.72, mass: 18, realRadiusKm: 3389, gravity: 3.71, temp: '-65 °C', period: '687 ngày', au: 1.52, surfaceType: 'mars', desc: 'Hành tinh Đỏ với ngọn núi lửa lớn nhất Hệ Mặt Trời Olympus Mons và dấu tích dòng chảy nước cổ đại.' },
-                    { id: 'ceres', name: 'Tiểu hành tinh Ceres', type: 'Hành tinh lùn (Vành đai)', color: '#cbd5e1', color2: '#64748b', radius: 4.5, orbit: 262, speed: 0.58, mass: 5, realRadiusKm: 473, gravity: 0.28, temp: '-105 °C', period: '4.6 năm', au: 2.77, surfaceType: 'crater', desc: 'Thiên thể lớn nhất trong vành đai tiểu hành tinh giữa Sao Hỏa và Sao Mộc, chứa băng nước dưới bề mặt.' },
-                    { id: 'jupiter', name: 'Sao Mộc', type: 'Hành tinh khí khổng lồ', color: '#fdba74', color2: '#9a3412', radius: 22, orbit: 325, speed: 0.42, mass: 180, realRadiusKm: 69911, gravity: 24.79, temp: '-110 °C', period: '11.86 năm', au: 5.2, surfaceType: 'gas', desc: 'Hành tinh lớn nhất Hệ Mặt Trời, nổi tiếng với Vết Đỏ Lớn là cơn bão khổng lồ tồn tại hàng thế kỷ.' },
-                    { id: 'saturn', name: 'Sao Thổ', type: 'Hành tinh khí có vành đai', color: '#fde68a', color2: '#a16207', radius: 18, orbit: 405, speed: 0.32, mass: 140, realRadiusKm: 58232, gravity: 10.44, temp: '-140 °C', period: '29.45 năm', au: 9.58, hasRing: true, surfaceType: 'gas', desc: 'Sở hữu hệ thống vành đai băng và đá ngoạn mục trải rộng hàng trăm nghìn km.' },
-                    { id: 'uranus', name: 'Sao Thiên Vương', type: 'Hành tinh băng khổng lồ', color: '#67e8f9', color2: '#0891b2', radius: 13, orbit: 475, speed: 0.23, mass: 85, realRadiusKm: 25362, gravity: 8.69, temp: '-195 °C', period: '84 năm', au: 19.2, surfaceType: 'ice', desc: 'Hành tinh băng khổng lồ có trục quay nghiêng tới 98 độ, như đang lăn trên quỹ đạo của chính mình.' },
-                    { id: 'neptune', name: 'Sao Hải Vương', type: 'Hành tinh băng khổng lồ', color: '#60a5fa', color2: '#1e3a8a', radius: 12.5, orbit: 535, speed: 0.18, mass: 90, realRadiusKm: 24622, gravity: 11.15, temp: '-200 °C', period: '164.8 năm', au: 30.05, surfaceType: 'ice', desc: 'Hành tinh xa Mặt Trời nhất với những cơn gió siêu thanh nhanh nhất Hệ Mặt Trời, đạt tới 2,100 km/h.' }
+                    { id: 'ceres', name: 'Tiểu hành tinh Ceres', isAsteroid: true, type: 'Hành tinh lùn • Vành đai chính', color: '#cbd5e1', color2: '#475569', radius: 5.5, orbit: 262, speed: 0.58, phase: 0.4, mass: 5, realRadiusKm: 473, gravity: 0.28, temp: '-105 °C', period: '4.6 năm', au: 2.77, surfaceType: 'asteroid', desc: 'Thiên thể lớn nhất trong vành đai tiểu hành tinh giữa Sao Hỏa và Sao Mộc, chứa đại dương muối ngầm và hố Occator sáng rực.' },
+                    { id: 'vesta', name: '4 Vesta', isAsteroid: true, type: 'Tiểu hành tinh V-Type (Bazơ đá)', color: '#d6d3d1', color2: '#57534e', radius: 4.8, orbit: 251, speed: 0.62, phase: 2.2, mass: 3, realRadiusKm: 262, gravity: 0.25, temp: '-88 °C', period: '3.63 năm', au: 2.36, surfaceType: 'asteroid', desc: 'Tiểu hành tinh sáng nhất nhìn từ Trái Đất, nổi bật với đỉnh núi Rheasilvia cao gấp 3 lần đỉnh Everest.' },
+                    { id: 'pallas', name: '2 Pallas', isAsteroid: true, type: 'Tiểu hành tinh B-Type (Silicat)', color: '#94a3b8', color2: '#334155', radius: 4.6, orbit: 274, speed: 0.55, phase: 3.9, mass: 2.8, realRadiusKm: 256, gravity: 0.21, temp: '-109 °C', period: '4.61 năm', au: 2.77, surfaceType: 'asteroid', desc: 'Tiểu hành tinh lớn thứ ba trong vành đai chính với quỹ đạo nghiêng đặc biệt và bề mặt nhiều hố va chạm sâu.' },
+                    { id: 'psyche', name: '16 Psyche', isAsteroid: true, type: 'Tiểu hành tinh M-Type (Kim loại)', color: '#e2e8f0', color2: '#64748b', radius: 4.3, orbit: 282, speed: 0.52, phase: 5.1, mass: 2.5, realRadiusKm: 113, gravity: 0.14, temp: '-113 °C', period: '5.0 năm', au: 2.92, surfaceType: 'metallic', desc: 'Thiên thể giàu sắt và niken quý hiếm — được xem là lõi lộ thiên của một hành tinh sơ khai.' },
+                    { id: 'bennu', name: '101955 Bennu', isAsteroid: true, type: 'Tiểu hành tinh B-Type (Cacbon)', color: '#a8a29e', color2: '#292524', radius: 3.8, orbit: 198, speed: 0.82, phase: 1.5, mass: 1.2, realRadiusKm: 0.245, gravity: 0.0001, temp: '-20 °C', period: '1.2 năm', au: 1.13, surfaceType: 'asteroid', desc: 'Tiểu hành tinh gần Trái Đất mà tàu OSIRIS-REx của NASA đã hạ cánh thu thập mẫu vật nguyên thủy từ thuở sơ khai Hệ Mặt Trời.' },
+                    { id: 'jupiter', name: 'Sao Mộc', type: 'Hành tinh khí khổng lồ', color: '#fdba74', color2: '#9a3412', radius: 22, orbit: 332, speed: 0.42, mass: 180, realRadiusKm: 69911, gravity: 24.79, temp: '-110 °C', period: '11.86 năm', au: 5.2, surfaceType: 'gas', desc: 'Hành tinh lớn nhất Hệ Mặt Trời, nổi tiếng với Vết Đỏ Lớn là cơn bão khổng lồ tồn tại hàng thế kỷ.' },
+                    { id: 'saturn', name: 'Sao Thổ', type: 'Hành tinh khí có vành đai', color: '#fde68a', color2: '#a16207', radius: 18, orbit: 412, speed: 0.32, mass: 140, realRadiusKm: 58232, gravity: 10.44, temp: '-140 °C', period: '29.45 năm', au: 9.58, hasRing: true, surfaceType: 'gas', desc: 'Sở hữu hệ thống vành đai băng và đá ngoạn mục trải rộng hàng trăm nghìn km.' },
+                    { id: 'uranus', name: 'Sao Thiên Vương', type: 'Hành tinh băng khổng lồ', color: '#67e8f9', color2: '#0891b2', radius: 13, orbit: 480, speed: 0.23, mass: 85, realRadiusKm: 25362, gravity: 8.69, temp: '-195 °C', period: '84 năm', au: 19.2, surfaceType: 'ice', desc: 'Hành tinh băng khổng lồ có trục quay nghiêng tới 98 độ, như đang lăn trên quỹ đạo của chính mình.' },
+                    { id: 'neptune', name: 'Sao Hải Vương', type: 'Hành tinh băng khổng lồ', color: '#60a5fa', color2: '#1e3a8a', radius: 12.5, orbit: 540, speed: 0.18, mass: 90, realRadiusKm: 24622, gravity: 11.15, temp: '-200 °C', period: '164.8 năm', au: 30.05, surfaceType: 'ice', desc: 'Hành tinh xa Mặt Trời nhất với những cơn gió siêu thanh nhanh nhất Hệ Mặt Trời, đạt tới 2,100 km/h.' }
                 ]
             },
 
@@ -897,37 +1225,51 @@
         ];
 
         const GUIDED_TOUR_STEPS = [
-            { system: 'solar', bodyId: 'saturn', text: 'Chào mừng đến với Sao Thổ — viên ngọc của Hệ Mặt Trời. Hệ thống vành đai băng ngoạn mục của nó trải rộng hơn 280,000 km nhưng dày trung bình chỉ vài chục mét.' },
+            { system: 'solar', bodyId: 'ceres', text: 'Bắt đầu tại Vành đai Tiểu hành tinh với Ceres — hành tinh lùn lớn nhất tại đây. Bạn có thể nhấp vào từng tiểu hành tinh xung quanh và chèn ảnh thực tế của riêng mình!' },
+            { system: 'solar', bodyId: 'saturn', text: 'Sao Thổ — viên ngọc của Hệ Mặt Trời. Hệ thống vành đai băng ngoạn mục của nó trải rộng hơn 280,000 km nhưng dày trung bình chỉ vài chục mét.' },
             { system: 'trappist', bodyId: 't1-e', text: 'Chúng ta vừa nhảy bước lượng tử 40 năm ánh sáng đến TRAPPIST-1e. Hành tinh kích thước Trái Đất này nằm ngay giữa vùng có thể sống và là ứng viên sáng giá cho đại dương nước lỏng.' },
             { system: 'centauri', bodyId: 'proxima-b', text: 'Đây là Proxima Centauri b — ngoại hành tinh gần Trái Đất nhất, chỉ cách chúng ta 4.24 năm ánh sáng, quay quanh ngôi sao lùn đỏ Proxima Centauri.' },
-            { system: 'kepler186', bodyId: 'k186-f', text: 'Kepler-186f đi vào lịch sử thiên văn học khi là ngoại hành tinh đầu tiên có kích thước tương đương Trái Đất được phát hiện trong vùng Goldilocks.' },
             { system: 'sgra', bodyId: 'sgr-a', text: 'Điểm dừng cuối cùng: Sagittarius A*, hố đen siêu khối lượng nặng gấp 4.3 triệu lần Mặt Trời tại trái tim Dải Ngân Hà, nơi các ngôi sao S-stars lao đi với tốc độ gần bằng ánh sáng.' }
         ];
 
         /* =========================================================
-           3. CENTRALIZED APPLICATION STATE
+           3. CENTRALIZED APPLICATION STATE & MEDIA VAULT
            ========================================================= */
+        const STORAGE_KEY = 'nasa_eyes_custom_media_v2';
+
         const State = {
             currentSystemKey: 'solar',
-            mode: 'explore', // explore, launch, compare, sandbox, eva
+            mode: 'explore',
+            exploreFilter: 'all',
             simTime: 0,
             isPlaying: true,
             timeDirection: 1,
             timeWarp: 1.0,
 
-            // Camera
+            // Smooth Camera with Velocity / Inertia
             camX: 0,
             camY: 0,
+            camVx: 0,
+            camVy: 0,
             zoom: 1.0,
             targetZoom: 1.0,
+            zoomAnchorWorld: null,
+            zoomAnchorScreen: null,
             lockedBodyId: 'earth',
             selectedBodyId: 'earth',
+            hoveredBodyId: null,
+
+            // Warp / Launch Sequence State
+            warpFactor: 0, // 0 = normal, 1 = full hyperspace streaks
+            launchSeqActive: false,
+            launchSeqAborted: false,
 
             // Overlays
             showGrid: true,
             showHabitable: true,
             showOrbits: true,
             showLabels: true,
+            showCanvasTextures: true,
 
             // Dynamic Entities
             asteroids: [],
@@ -936,6 +1278,7 @@
             comets: [],
             particles: [],
             bgStars: [],
+            nebulas: [],
 
             // Sandbox Drag
             dragComet: null,
@@ -950,7 +1293,12 @@
             // Guided Tour
             tourActive: false,
             tourIndex: 0,
-            tourTimer: null,
+
+            // Media Vault: bodyId -> Array<{ id, src, caption, isCustom }>
+            customMedia: {},
+            mediaImageCache: new Map(), // src -> HTMLImageElement
+            proceduralThumbCache: new Map(), // bodyId -> dataURL
+            inspectorPhotoIndex: 0,
 
             // Deep-Zoom State
             dz: {
@@ -968,13 +1316,320 @@
                 customImage: null,
                 customImageDataUrl: null,
                 anomalies: [],
-                notes: [], // { id, x, y, title, desc }
+                notes: [],
                 baseCanvas: document.createElement('canvas')
             }
         };
 
         /* =========================================================
-           4. HELPER UTILITIES
+           4. MEDIA VAULT (PERSISTENT REAL IMAGES FOR ASTEROIDS & PLANETS)
+           ========================================================= */
+        const MediaVault = {
+            load() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        State.customMedia = JSON.parse(raw) || {};
+                    }
+                } catch (e) {
+                    State.customMedia = {};
+                }
+                this.updateLobbyCounter();
+            },
+
+            save() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(State.customMedia));
+                    this.updateLobbyCounter();
+                    return true;
+                } catch (e) {
+                    showToast('⚠️ Bộ nhớ trình duyệt đầy, không thể lưu thêm ảnh lớn. Hãy dùng URL hoặc ảnh nhẹ hơn!', 'warn');
+                    return false;
+                }
+            },
+
+            updateLobbyCounter() {
+                const total = Object.values(State.customMedia).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+                const el = document.getElementById('lobby-saved-count');
+                if (el) {
+                    el.textContent = total > 0 ? `● ${total} ẢNH ĐÃ LƯU` : '● SẴN SÀNG CHÈN';
+                }
+            },
+
+            getCachedImage(src) {
+                if (!src) return null;
+                if (State.mediaImageCache.has(src)) {
+                    const img = State.mediaImageCache.get(src);
+                    return img.complete && img.naturalWidth > 0 ? img : null;
+                }
+                const img = new Image();
+                if (!src.startsWith('data:')) img.crossOrigin = 'anonymous';
+                img.src = src;
+                State.mediaImageCache.set(src, img);
+                return null;
+            },
+
+            addMedia(bodyId, src, caption) {
+                if (!State.customMedia[bodyId]) State.customMedia[bodyId] = [];
+                const item = {
+                    id: 'img_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                    src,
+                    caption: caption || 'Ảnh thực tế do bạn chèn',
+                    isCustom: true
+                };
+                State.customMedia[bodyId].unshift(item);
+                this.getCachedImage(src);
+                this.save();
+                return item;
+            },
+
+            removeMedia(bodyId, index) {
+                const arr = State.customMedia[bodyId];
+                if (!arr || index < 0 || index >= arr.length) return;
+                arr.splice(index, 1);
+                if (arr.length === 0) delete State.customMedia[bodyId];
+                this.save();
+            },
+
+            getGallery(body) {
+                const custom = State.customMedia[body.id] || [];
+                const fallbackSrc = generateProceduralPhotoDataURL(body);
+                const defaultItem = {
+                    id: 'default_' + body.id,
+                    src: fallbackSrc,
+                    caption: body.isAsteroid
+                        ? `Ảnh mô phỏng quang học tiểu hành tinh ${body.name}`
+                        : `Ảnh mô phỏng độ phân giải cao ${body.name}`,
+                    isCustom: false
+                };
+                return [...custom, defaultItem];
+            },
+
+            getPrimaryCanvasImage(body) {
+                const custom = State.customMedia[body.id];
+                if (!custom || custom.length === 0) return null;
+                return this.getCachedImage(custom[0].src);
+            }
+        };
+
+        // Compress uploaded image smoothly so localStorage handles many photos effortlessly
+        function processImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 1024;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        const scale = maxDim / Math.max(w, h);
+                        w = Math.round(w * scale);
+                        h = Math.round(h * scale);
+                    }
+                    const tempCanvas = document.createElement('canvas');
+                    tempCanvas.width = w;
+                    tempCanvas.height = h;
+                    const tctx = tempCanvas.getContext('2d');
+                    tctx.drawImage(img, 0, 0, w, h);
+                    const dataUrl = tempCanvas.toDataURL('image/jpeg', 0.86);
+                    callback(dataUrl, file.name.replace(/\.[^.]+$/, ''));
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Generate crisp, realistic NASA-style telescope thumbnail for any asteroid/planet
+        function generateProceduralPhotoDataURL(body) {
+            if (State.proceduralThumbCache.has(body.id)) {
+                return State.proceduralThumbCache.get(body.id);
+            }
+            const c = document.createElement('canvas');
+            c.width = 480;
+            c.height = 300;
+            const g = c.getContext('2d');
+
+            // Deep space backdrop
+            const bg = g.createRadialGradient(240, 150, 20, 240, 150, 280);
+            bg.addColorStop(0, '#0f172a');
+            bg.addColorStop(1, '#02040a');
+            g.fillStyle = bg;
+            g.fillRect(0, 0, 480, 300);
+
+            let seed = body.id.split('').reduce((acc, ch, i) => acc + ch.charCodeAt(0) * (i + 7), 0) * 193;
+            const rand = () => {
+                seed = (seed * 16807) % 2147483647;
+                return (seed - 1) / 2147483646;
+            };
+
+            // Starfield
+            for (let i = 0; i < 85; i++) {
+                g.fillStyle = `rgba(255,255,255,${0.25 + rand() * 0.7})`;
+                g.beginPath();
+                g.arc(rand() * 480, rand() * 300, rand() * 1.3 + 0.3, 0, Math.PI * 2);
+                g.fill();
+            }
+
+            g.save();
+            g.translate(240, 150);
+
+            if (body.isBlackHole) {
+                const bhGlow = g.createRadialGradient(0, 0, 35, 0, 0, 130);
+                bhGlow.addColorStop(0, '#000000');
+                bhGlow.addColorStop(0.32, '#000000');
+                bhGlow.addColorStop(0.45, '#fde047');
+                bhGlow.addColorStop(0.68, '#ea580c');
+                bhGlow.addColorStop(1, 'transparent');
+                g.fillStyle = bhGlow;
+                g.beginPath();
+                g.arc(0, 0, 130, 0, Math.PI * 2);
+                g.fill();
+
+                g.rotate(-0.25);
+                g.strokeStyle = 'rgba(253, 186, 116, 0.85)';
+                g.lineWidth = 8;
+                g.beginPath();
+                g.ellipse(0, 0, 115, 28, 0, 0, Math.PI * 2);
+                g.stroke();
+                g.rotate(0.25);
+
+                g.fillStyle = '#000';
+                g.beginPath();
+                g.arc(0, 0, 42, 0, Math.PI * 2);
+                g.fill();
+            } else if (body.isAsteroid) {
+                // Realistic 3D-lit irregular rocky asteroid silhouette
+                const pts = body.shapePoints || (() => {
+                    const arr = [];
+                    const n = 14;
+                    for (let i = 0; i < n; i++) {
+                        const a = (i / n) * Math.PI * 2;
+                        const r = 68 + (rand() - 0.5) * 32;
+                        arr.push({ x: Math.cos(a) * r, y: Math.sin(a) * r * 0.78 });
+                    }
+                    return arr;
+                })();
+
+                const scaleFactor = body.shapePoints ? 78 : 1;
+                g.beginPath();
+                pts.forEach((p, idx) => {
+                    const px = p.x * scaleFactor;
+                    const py = p.y * scaleFactor;
+                    if (idx === 0) g.moveTo(px, py);
+                    else g.lineTo(px, py);
+                });
+                g.closePath();
+
+                const rockGrad = g.createLinearGradient(-75, -60, 75, 70);
+                rockGrad.addColorStop(0, body.color || '#cbd5e1');
+                rockGrad.addColorStop(0.55, body.color2 || '#475569');
+                rockGrad.addColorStop(1, '#090d16');
+                g.fillStyle = rockGrad;
+                g.fill();
+
+                g.save();
+                g.clip();
+                // Detailed craters & regolith texture
+                for (let i = 0; i < 42; i++) {
+                    const cx = (rand() - 0.5) * 140;
+                    const cy = (rand() - 0.5) * 110;
+                    const cr = rand() * 14 + 2;
+                    g.fillStyle = 'rgba(0,0,0,0.34)';
+                    g.beginPath();
+                    g.arc(cx, cy, cr, 0, Math.PI * 2);
+                    g.fill();
+                    g.strokeStyle = 'rgba(255,255,255,0.22)';
+                    g.lineWidth = 1;
+                    g.beginPath();
+                    g.arc(cx - 1, cy - 1, cr, Math.PI * 0.85, Math.PI * 1.9);
+                    g.stroke();
+                }
+                g.restore();
+
+                g.strokeStyle = 'rgba(255,255,255,0.18)';
+                g.lineWidth = 1.5;
+                g.stroke();
+            } else {
+                // Star or Planet
+                if (body.isStar) {
+                    const corona = g.createRadialGradient(0, 0, 55, 0, 0, 140);
+                    corona.addColorStop(0, body.color);
+                    corona.addColorStop(0.5, body.color2 + '66');
+                    corona.addColorStop(1, 'transparent');
+                    g.fillStyle = corona;
+                    g.beginPath();
+                    g.arc(0, 0, 140, 0, Math.PI * 2);
+                    g.fill();
+                }
+
+                if (body.hasRing) {
+                    g.save();
+                    g.rotate(-0.32);
+                    g.strokeStyle = 'rgba(253, 230, 138, 0.58)';
+                    g.lineWidth = 14;
+                    g.beginPath();
+                    g.ellipse(0, 0, 145, 36, 0, Math.PI, Math.PI * 2);
+                    g.stroke();
+                    g.restore();
+                }
+
+                const sph = g.createRadialGradient(-28, -28, 8, 0, 0, 86);
+                sph.addColorStop(0, body.color);
+                sph.addColorStop(0.75, body.color2);
+                sph.addColorStop(1, '#050814');
+                g.fillStyle = sph;
+                g.beginPath();
+                g.arc(0, 0, 82, 0, Math.PI * 2);
+                g.fill();
+
+                g.save();
+                g.beginPath();
+                g.arc(0, 0, 82, 0, Math.PI * 2);
+                g.clip();
+                if (body.surfaceType === 'earth') {
+                    g.fillStyle = 'rgba(34, 197, 94, 0.55)';
+                    for (let i = 0; i < 8; i++) {
+                        g.beginPath();
+                        g.arc((rand() - 0.5) * 110, (rand() - 0.5) * 110, 18 + rand() * 24, 0, Math.PI * 2);
+                        g.fill();
+                    }
+                    g.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                    for (let i = 0; i < 5; i++) {
+                        g.fillRect(-80, (rand() - 0.5) * 120, 160, 8);
+                    }
+                } else if (body.surfaceType === 'gas') {
+                    for (let y = -82; y < 82; y += 11) {
+                        g.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.16)';
+                        g.fillRect(-82, y, 164, 6);
+                    }
+                }
+                g.restore();
+
+                if (body.hasRing) {
+                    g.save();
+                    g.rotate(-0.32);
+                    g.strokeStyle = 'rgba(253, 230, 138, 0.78)';
+                    g.lineWidth = 14;
+                    g.beginPath();
+                    g.ellipse(0, 0, 145, 36, 0, 0, Math.PI);
+                    g.stroke();
+                    g.restore();
+                }
+            }
+            g.restore();
+
+            // Subtle HUD target reticle on preview
+            g.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+            g.lineWidth = 1;
+            g.strokeRect(14, 14, 452, 272);
+
+            const url = c.toDataURL('image/png');
+            State.proceduralThumbCache.set(body.id, url);
+            return url;
+        }
+
+        /* =========================================================
+           5. HELPER UTILITIES
            ========================================================= */
         function showToast(msg, type = 'info') {
             const container = document.getElementById('toast-container');
@@ -991,47 +1646,91 @@
                 el.style.opacity = '0';
                 el.style.transform = 'translateY(-10px)';
                 setTimeout(() => el.remove(), 300);
-            }, 3000);
+            }, 3200);
         }
 
         function getCurrentSystem() {
             return STAR_SYSTEMS[State.currentSystemKey];
         }
 
+        function getAllInteractiveObjects() {
+            return [...getCurrentSystem().bodies, ...State.asteroids];
+        }
+
         function getBodyById(id) {
-            return getCurrentSystem().bodies.find(b => b.id === id);
+            if (!id) return null;
+            return getCurrentSystem().bodies.find(b => b.id === id)
+                || State.asteroids.find(a => a.id === id)
+                || null;
         }
 
         /* =========================================================
-           5. MAIN SPACE CANVAS ENGINE
+           6. MAIN SPACE CANVAS ENGINE (HIDPI + PARALLAX + FLUID MOTION)
            ========================================================= */
         const canvas = document.getElementById('space-canvas');
         const ctx = canvas.getContext('2d');
         let width = window.innerWidth;
         let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function initStarfieldAndNebulas() {
+            State.bgStars = [];
+            for (let i = 0; i < 420; i++) {
+                const layer = Math.random(); // 0..1 depth for parallax & warp
+                State.bgStars.push({
+                    nx: (Math.random() - 0.5) * 2.4,
+                    ny: (Math.random() - 0.5) * 2.4,
+                    r: (0.4 + layer * 1.5),
+                    depth: 0.08 + layer * 0.35,
+                    alpha: 0.25 + Math.random() * 0.65,
+                    twinkleSpeed: 1.2 + Math.random() * 2.4,
+                    twinklePhase: Math.random() * Math.PI * 2,
+                    hue: Math.random() > 0.78 ? 202 : (Math.random() > 0.88 ? 38 : 0)
+                });
+            }
+            State.nebulas = [
+                { x: -320, y: -180, r: 460, color: 'rgba(56, 189, 248, 0.055)' },
+                { x: 360, y: 210, r: 520, color: 'rgba(139, 92, 246, 0.05)' },
+                { x: 140, y: -340, r: 380, color: 'rgba(16, 185, 129, 0.035)' }
+            ];
+        }
 
         function resizeCanvas() {
             width = window.innerWidth;
             height = window.innerHeight;
-            canvas.width = width;
-            canvas.height = height;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             if (State.bgStars.length === 0) {
-                for (let i = 0; i < 320; i++) {
-                    State.bgStars.push({
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        r: Math.random() * 1.6 + 0.3,
-                        alpha: Math.random() * 0.7 + 0.2,
-                        twinkle: Math.random() * 0.02 + 0.005,
-                        hue: Math.random() > 0.8 ? 200 : (Math.random() > 0.9 ? 40 : 0)
-                    });
-                }
+                initStarfieldAndNebulas();
             }
         }
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        function initSystemEntities() {
+        const ASTEROID_CLASSES = [
+            { cls: 'C-Type (Cacbon)', c1: '#9ca3af', c2: '#374151', temp: '-115 °C', desc: 'Tiểu hành tinh giàu cacbon nguyên thủy tối màu, chứa khoáng chất ngậm nước từ thuở sơ khai Hệ Mặt Trời.' },
+            { cls: 'S-Type (Silicat)', c1: '#d6d3d1', c2: '#57534e', temp: '-95 °C', desc: 'Tiểu hành tinh đá silicat và niken-sắt, bề mặt lởm chởm hố va chạm và phản xạ ánh sáng tốt.' },
+            { cls: 'M-Type (Kim loại)', c1: '#e2e8f0', c2: '#64748b', temp: '-105 °C', desc: 'Tiểu hành tinh chứa mật độ kim loại sắt, niken và bạch kim cao, tàn tích từ lõi tiền hành tinh.' }
+        ];
+
+        function createRockyShape(seedVal) {
+            let s = seedVal;
+            const r = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+            const pts = [];
+            const vertices = 9 + Math.floor(r() * 4);
+            for (let i = 0; i < vertices; i++) {
+                const a = (i / vertices) * Math.PI * 2;
+                const rad = 0.68 + r() * 0.52;
+                pts.push({ x: Math.cos(a) * rad, y: Math.sin(a) * rad * (0.72 + r() * 0.35) });
+            }
+            return pts;
+        }
+
+        function initSystemEntities(swoopIn = false) {
             const sys = getCurrentSystem();
             State.spacecrafts = [];
             State.comets = [];
@@ -1039,24 +1738,53 @@
             State.particles = [];
             State.asteroids = [];
 
-            // Generate asteroid belt if system has one
+            // Generate interactive asteroid belt objects with shapes, spin & metadata
             if (sys.hasAsteroidBelt) {
                 const { inner, outer, count } = sys.hasAsteroidBelt;
                 for (let i = 0; i < count; i++) {
+                    const clsInfo = ASTEROID_CLASSES[i % ASTEROID_CLASSES.length];
+                    const orbitR = inner + Math.random() * (outer - inner);
+                    const radiusPx = 1.9 + Math.random() * 2.2;
+                    const realKm = (8 + Math.random() * 82).toFixed(1);
+                    const auDist = (2.1 + ((orbitR - inner) / (outer - inner)) * 1.15).toFixed(2);
+                    const num = String(i + 1).padStart(3, '0');
                     State.asteroids.push({
-                        orbit: inner + Math.random() * (outer - inner),
+                        id: `belt-${num}`,
+                        name: `Tiểu hành tinh #${num}`,
+                        isAsteroid: true,
+                        type: `Tiểu hành tinh ${clsInfo.cls}`,
+                        color: clsInfo.c1,
+                        color2: clsInfo.c2,
+                        orbit: orbitR,
                         angle: Math.random() * Math.PI * 2,
-                        speed: 0.48 + Math.random() * 0.18,
-                        size: Math.random() * 1.8 + 0.7,
-                        alpha: Math.random() * 0.5 + 0.35
+                        speed: 0.44 + Math.random() * 0.22,
+                        radius: radiusPx,
+                        spin: Math.random() * Math.PI * 2,
+                        spinSpeed: (Math.random() - 0.5) * 1.4,
+                        shapePoints: createRockyShape((i + 1) * 977),
+                        alpha: 0.72 + Math.random() * 0.28,
+                        realRadiusKm: parseFloat(realKm),
+                        gravity: parseFloat((0.02 + Math.random() * 0.12).toFixed(2)),
+                        temp: clsInfo.temp,
+                        period: `${(3.2 + Math.random() * 2.3).toFixed(1)} năm`,
+                        au: parseFloat(auDist),
+                        surfaceType: 'asteroid',
+                        desc: `${clsInfo.desc} Bạn có thể chèn ảnh thực tế riêng của tiểu hành tinh này ở bảng bên phải.`,
+                        x: 0,
+                        y: 0
                     });
                 }
             }
 
-            // Initialize body angles
+            // Initialize body angles & rocky shapes for named asteroids
             sys.bodies.forEach((b, idx) => {
                 if (b.angle === undefined) {
                     b.angle = b.phase !== undefined ? b.phase : (idx * 1.35);
+                }
+                if (b.isAsteroid && !b.shapePoints) {
+                    b.shapePoints = createRockyShape((idx + 11) * 1237);
+                    b.spin = Math.random() * Math.PI * 2;
+                    b.spinSpeed = 0.45;
                 }
                 b.x = 0;
                 b.y = 0;
@@ -1068,17 +1796,24 @@
             State.lockedBodyId = null;
             State.camX = 0;
             State.camY = 0;
-            State.zoom = Math.min(1.0, Math.min(width, height) / 920);
-            State.targetZoom = State.zoom;
+            State.camVx = 0;
+            State.camVy = 0;
+            const idealZoom = Math.min(1.02, Math.min(width, height) / 900);
+            if (swoopIn) {
+                State.zoom = Math.max(0.24, idealZoom * 0.28);
+                State.targetZoom = idealZoom;
+            } else {
+                State.zoom = idealZoom;
+                State.targetZoom = idealZoom;
+            }
 
-            // Reset EVA astronaut position
             State.eva.x = 140;
             State.eva.y = -60;
             State.eva.vx = 0;
             State.eva.vy = 0;
 
             updateSystemUI();
-            updateInspector(defaultBody);
+            selectBody(defaultBody.id, false, true);
         }
 
         function worldToScreen(wx, wy) {
@@ -1095,21 +1830,25 @@
             };
         }
 
-        function spawnExplosion(x, y, color = '#fb923c', count = 28) {
+        function spawnExplosion(x, y, color = '#fb923c', count = 32) {
             AudioEngine.playExplosion();
             for (let i = 0; i < count; i++) {
                 const a = Math.random() * Math.PI * 2;
-                const spd = Math.random() * 3.5 + 0.8;
+                const spd = Math.random() * 140 + 35;
                 State.particles.push({
                     x, y,
                     vx: Math.cos(a) * spd,
                     vy: Math.sin(a) * spd,
                     life: 1.0,
-                    decay: 0.015 + Math.random() * 0.02,
+                    decay: 0.9 + Math.random() * 1.1,
                     size: Math.random() * 3 + 1.5,
                     color
                 });
             }
+        }
+
+        function damp(current, target, lambda, dt) {
+            return current + (target - current) * (1 - Math.exp(-lambda * dt));
         }
 
         function updatePhysics(dt) {
@@ -1122,13 +1861,15 @@
                 if (b.orbit > 0) {
                     b.angle += b.speed * simDt * 0.45;
                 }
+                if (b.spinSpeed) {
+                    b.spin = (b.spin || 0) + b.spinSpeed * dt;
+                }
                 let cx = 0, cy = 0;
                 if (b.parentId) {
                     const parent = getBodyById(b.parentId);
                     if (parent) { cx = parent.x; cy = parent.y; }
                 }
                 if (b.eccentricity) {
-                    // Elliptical S-star orbit around Sagittarius A*
                     const a = b.orbit;
                     const e = b.eccentricity;
                     const c = a * e;
@@ -1145,9 +1886,12 @@
                 }
             });
 
-            // 2. Update Asteroid Belt
+            // 2. Update Interactive Asteroid Belt
             State.asteroids.forEach(a => {
                 a.angle += a.speed * simDt * 0.35;
+                a.spin += a.spinSpeed * dt;
+                a.x = Math.cos(a.angle) * a.orbit;
+                a.y = Math.sin(a.angle) * a.orbit;
             });
 
             // 3. Update Spacecrafts (Gravitational N-Body Integration)
@@ -1164,7 +1908,6 @@
                     ax += (dx / dist) * force;
                     ay += (dy / dist) * force;
 
-                    // Check arrival at target
                     if (b.id === craft.targetId && dist < b.radius + 12) {
                         craft.active = false;
                         craft.status = `Đã đến ${b.name}!`;
@@ -1181,7 +1924,6 @@
                 craft.trail.push({ x: craft.x, y: craft.y });
                 if (craft.trail.length > 260) craft.trail.shift();
 
-                // Update HUD telemetry for latest craft
                 const spd = Math.hypot(craft.vx, craft.vy) * 1.8;
                 document.getElementById('tel-status').textContent = craft.status;
                 document.getElementById('tel-time').textContent = `${craft.flightDays.toFixed(1)} ngày`;
@@ -1196,7 +1938,7 @@
                 if (bA && bB) {
                     lp.progress += dt * 0.42;
                     const auDist = Math.abs((bA.au || 0) - (bB.au || 0)) || (Math.hypot(bB.x - bA.x, bB.y - bA.y) / 175);
-                    const realLightSeconds = auDist * 499.0; // 1 AU ≈ 499 light-seconds
+                    const realLightSeconds = auDist * 499.0;
                     if (lp.progress >= 1) {
                         lp.progress = 1;
                         lp.active = false;
@@ -1225,7 +1967,7 @@
                         ay += (dy / dist) * force;
 
                         if (dist < b.radius + c.radius) {
-                            spawnExplosion(c.x, c.y, b.isStar ? '#fbbf24' : '#38bdf8', 32);
+                            spawnExplosion(c.x, c.y, b.isStar ? '#fbbf24' : '#38bdf8', 34);
                             showToast(`💥 Sao chổi va chạm vào ${b.name}!`, 'warn');
                             State.comets.splice(i, 1);
                             collided = true;
@@ -1243,19 +1985,21 @@
             }
             document.getElementById('comet-count').textContent = State.comets.length;
 
-            // 6. Update Explosion Particles
+            // 6. Update Explosion Particles (Frame-rate independent)
             for (let i = State.particles.length - 1; i >= 0; i--) {
                 const p = State.particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.life -= p.decay;
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.vx *= Math.exp(-1.5 * dt);
+                p.vy *= Math.exp(-1.5 * dt);
+                p.life -= p.decay * dt;
                 if (p.life <= 0) State.particles.splice(i, 1);
             }
 
-            // 7. Update Astronaut EVA Mode
+            // 7. Update Astronaut EVA Mode & Smooth Camera
             if (State.mode === 'eva') {
                 const eva = State.eva;
-                const thrust = 140 * dt;
+                const thrust = 145 * dt;
                 let thrusting = false;
                 if (eva.fuel > 0) {
                     if (eva.keys.up) { eva.vy -= thrust; eva.angle = -Math.PI / 2; thrusting = true; }
@@ -1264,23 +2008,21 @@
                     if (eva.keys.right) { eva.vx += thrust; eva.angle = 0; thrusting = true; }
                 }
                 if (eva.keys.brake) {
-                    eva.vx *= 0.92;
-                    eva.vy *= 0.92;
+                    const brakeFactor = Math.exp(-5 * dt);
+                    eva.vx *= brakeFactor;
+                    eva.vy *= brakeFactor;
                 }
-                if (thrusting) {
-                    eva.fuel = Math.max(0, eva.fuel - dt * 6.5);
-                }
+                if (thrusting) eva.fuel = Math.max(0, eva.fuel - dt * 6.5);
                 eva.o2 = Math.max(0, eva.o2 - dt * 0.6);
                 eva.x += eva.vx * dt;
                 eva.y += eva.vy * dt;
-                eva.vx *= 0.992;
-                eva.vy *= 0.992;
+                const drag = Math.exp(-0.45 * dt);
+                eva.vx *= drag;
+                eva.vy *= drag;
 
-                // Camera smoothly follows astronaut
-                State.camX += (eva.x - State.camX) * 0.08;
-                State.camY += (eva.y - State.camY) * 0.08;
+                State.camX = damp(State.camX, eva.x, 7, dt);
+                State.camY = damp(State.camY, eva.y, 7, dt);
 
-                // Update EVA HUD
                 const fPct = Math.round(eva.fuel);
                 const oPct = Math.round(eva.o2);
                 document.getElementById('eva-fuel-text').textContent = `JETPACK: ${fPct}%`;
@@ -1292,13 +2034,25 @@
             } else if (State.lockedBodyId) {
                 const locked = getBodyById(State.lockedBodyId);
                 if (locked) {
-                    State.camX += (locked.x - State.camX) * 0.1;
-                    State.camY += (locked.y - State.camY) * 0.1;
+                    State.camX = damp(State.camX, locked.x, 9.5, dt);
+                    State.camY = damp(State.camY, locked.y, 9.5, dt);
                 }
+            } else if (!isDraggingCam) {
+                // Smooth camera pan inertia when released
+                State.camX += State.camVx * dt;
+                State.camY += State.camVy * dt;
+                const camDrag = Math.exp(-6.5 * dt);
+                State.camVx *= camDrag;
+                State.camVy *= camDrag;
             }
 
-            // Smooth Zoom
-            State.zoom += (State.targetZoom - State.zoom) * 0.12;
+            // Smooth Exponential Zoom (anchored to cursor if zooming freely)
+            const prevZoom = State.zoom;
+            State.zoom = damp(State.zoom, State.targetZoom, 11, dt);
+            if (!State.lockedBodyId && State.mode !== 'eva' && State.zoomAnchorWorld && State.zoomAnchorScreen && Math.abs(State.zoom - prevZoom) > 0.0001) {
+                State.camX = State.zoomAnchorWorld.x - (State.zoomAnchorScreen.x - width / 2) / State.zoom;
+                State.camY = State.zoomAnchorWorld.y - (State.zoomAnchorScreen.y - height / 2) / State.zoom;
+            }
             document.getElementById('hud-zoom-val').textContent = `${State.zoom.toFixed(2)}x`;
         }
 
@@ -1309,7 +2063,7 @@
             const halfW = (cols * spacing) / 2;
             const halfH = (rows * spacing) / 2;
 
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.13)';
             ctx.lineWidth = 1;
 
             function warpPoint(wx, wy) {
@@ -1325,7 +2079,6 @@
                 return worldToScreen(wx + dxTotal, wy + dyTotal);
             }
 
-            // Horizontal lines
             for (let r = 0; r <= rows; r++) {
                 const wy = -halfH + r * spacing;
                 ctx.beginPath();
@@ -1338,7 +2091,6 @@
                 ctx.stroke();
             }
 
-            // Vertical lines
             for (let c = 0; c <= cols; c++) {
                 const wx = -halfW + c * spacing;
                 ctx.beginPath();
@@ -1352,26 +2104,130 @@
             }
         }
 
-        function renderMainCanvas() {
+        function drawAsteroidPolygon(ast, sx, sy, r, isSelected, isHovered) {
+            const customImg = State.showCanvasTextures ? MediaVault.getPrimaryCanvasImage(ast) : null;
+            ctx.save();
+            ctx.translate(sx, sy);
+
+            if (customImg) {
+                // Draw real photo inside rocky silhouette or crisp glowing lens ring
+                const imgR = Math.max(r * 1.5, isSelected ? 16 : 9);
+                ctx.beginPath();
+                ctx.arc(0, 0, imgR, 0, Math.PI * 2);
+                ctx.save();
+                ctx.clip();
+                ctx.drawImage(customImg, -imgR, -imgR, imgR * 2, imgR * 2);
+                ctx.restore();
+                ctx.strokeStyle = isSelected ? '#38bdf8' : '#fbbf24';
+                ctx.lineWidth = isSelected ? 2 : 1.3;
+                ctx.stroke();
+            } else {
+                ctx.rotate(ast.spin || 0);
+                const pts = ast.shapePoints;
+                ctx.beginPath();
+                pts.forEach((pt, idx) => {
+                    const px = pt.x * r;
+                    const py = pt.y * r;
+                    if (idx === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                });
+                ctx.closePath();
+
+                const grad = ctx.createLinearGradient(-r, -r, r, r);
+                grad.addColorStop(0, ast.color);
+                grad.addColorStop(1, ast.color2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                if (r > 3.5) {
+                    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+                    ctx.lineWidth = 0.8;
+                    ctx.stroke();
+                }
+            }
+            ctx.restore();
+
+            if (isSelected || isHovered) {
+                const ringR = Math.max(r * 1.6, 11) + (isSelected ? 4 : 2);
+                ctx.save();
+                ctx.translate(sx, sy);
+                ctx.rotate(performance.now() * 0.0018);
+                ctx.strokeStyle = isSelected ? '#38bdf8' : '#fbbf24';
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([4, 3]);
+                ctx.beginPath();
+                ctx.arc(0, 0, ringR, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        function renderMainCanvas(nowMs) {
+            const tSec = nowMs * 0.001;
+
             // Deep Space Background
-            const bgGrad = ctx.createRadialGradient(width / 2, height / 2, 50, width / 2, height / 2, Math.max(width, height) * 0.85);
-            bgGrad.addColorStop(0, '#091224');
+            const bgGrad = ctx.createRadialGradient(width / 2, height / 2, 50, width / 2, height / 2, Math.max(width, height) * 0.88);
+            bgGrad.addColorStop(0, '#0a1529');
             bgGrad.addColorStop(0.55, '#040814');
             bgGrad.addColorStop(1, '#010206');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, width, height);
 
-            // Background Twinkling Stars
-            State.bgStars.forEach(s => {
-                s.alpha += s.twinkle;
-                if (s.alpha > 0.95 || s.alpha < 0.15) s.twinkle *= -1;
-                ctx.fillStyle = s.hue ? `hsla(${s.hue}, 80%, 80%, ${s.alpha})` : `rgba(255,255,255,${s.alpha})`;
+            // Soft Nebula Clouds (Subtle Parallax)
+            State.nebulas.forEach(n => {
+                const nx = width / 2 + (n.x - State.camX * 0.12);
+                const ny = height / 2 + (n.y - State.camY * 0.12);
+                const ng = ctx.createRadialGradient(nx, ny, 10, nx, ny, n.r);
+                ng.addColorStop(0, n.color);
+                ng.addColorStop(1, 'transparent');
+                ctx.fillStyle = ng;
                 ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.arc(nx, ny, n.r, 0, Math.PI * 2);
                 ctx.fill();
             });
 
+            // Multi-layer Parallax Stars + Hyperspace Warp Streaks
+            const warp = State.warpFactor;
+            State.bgStars.forEach(s => {
+                // Parallax screen position wrapping smoothly across viewport
+                const rawX = (s.nx * width * 0.6) - State.camX * s.depth + width / 2;
+                const rawY = (s.ny * height * 0.6) - State.camY * s.depth + height / 2;
+                const sx = ((rawX % width) + width) % width;
+                const sy = ((rawY % height) + height) % height;
+
+                const twinkle = 0.65 + 0.35 * Math.sin(tSec * s.twinkleSpeed + s.twinklePhase);
+                const alpha = Math.min(1, s.alpha * twinkle + warp * 0.35);
+
+                if (warp > 0.03) {
+                    const dx = sx - width / 2;
+                    const dy = sy - height / 2;
+                    const len = Math.max(1, Math.hypot(dx, dy));
+                    const streakLen = warp * (18 + s.depth * 140) * (len / (Math.min(width, height) * 0.45));
+                    const ex = sx + (dx / len) * streakLen;
+                    const ey = sy + (dy / len) * streakLen;
+
+                    ctx.strokeStyle = s.hue ? `hsla(${s.hue}, 90%, 82%, ${alpha})` : `rgba(224, 242, 254, ${alpha})`;
+                    ctx.lineWidth = Math.max(1, s.r * (1 + warp * 0.8));
+                    ctx.beginPath();
+                    ctx.moveTo(sx, sy);
+                    ctx.lineTo(ex, ey);
+                    ctx.stroke();
+                } else {
+                    ctx.fillStyle = s.hue ? `hsla(${s.hue}, 85%, 82%, ${alpha})` : `rgba(255,255,255,${alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+
+            // During intense hyperspace jump, fade out system geometry smoothly
+            if (warp > 0.72) return;
+            const worldAlpha = Math.max(0, 1 - warp * 1.35);
+            ctx.save();
+            ctx.globalAlpha = worldAlpha;
+
             const sys = getCurrentSystem();
+            const starBody = sys.bodies.find(b => b.isStar) || sys.bodies[0];
 
             // 1. Spacetime Grid
             if (State.showGrid) {
@@ -1409,8 +2265,11 @@
                         const parent = getBodyById(b.parentId);
                         if (parent) { cx = parent.x; cy = parent.y; }
                     }
-                    ctx.strokeStyle = b.id === State.selectedBodyId ? 'rgba(56, 189, 248, 0.55)' : 'rgba(148, 163, 184, 0.16)';
-                    ctx.lineWidth = b.id === State.selectedBodyId ? 1.5 : 1;
+                    const isSel = b.id === State.selectedBodyId;
+                    ctx.strokeStyle = isSel
+                        ? 'rgba(56, 189, 248, 0.62)'
+                        : (b.isAsteroid ? 'rgba(148, 163, 184, 0.11)' : 'rgba(148, 163, 184, 0.18)');
+                    ctx.lineWidth = isSel ? 1.6 : 1;
                     ctx.beginPath();
                     if (b.eccentricity) {
                         const a = b.orbit;
@@ -1419,7 +2278,7 @@
                         const bAxis = a * Math.sqrt(1 - e * e);
                         const cosT = Math.cos(b.tilt || 0);
                         const sinT = Math.sin(b.tilt || 0);
-                        for (let t = 0; t <= Math.PI * 2 + 0.1; t += 0.12) {
+                        for (let t = 0; t <= Math.PI * 2 + 0.1; t += 0.1) {
                             const lx = a * Math.cos(t) - c;
                             const ly = bAxis * Math.sin(t);
                             const p = worldToScreen(cx + lx * cosT - ly * sinT, cy + lx * sinT + ly * cosT);
@@ -1434,42 +2293,52 @@
                 });
             }
 
-            // 4. Asteroid Belt
+            // 4. Interactive Asteroid Belt (Rotating 3D-shaded polygons + custom images!)
             State.asteroids.forEach(a => {
-                const p = worldToScreen(Math.cos(a.angle) * a.orbit, Math.sin(a.angle) * a.orbit);
-                ctx.fillStyle = `rgba(203, 213, 225, ${a.alpha})`;
-                ctx.fillRect(p.x, p.y, Math.max(1, a.size * State.zoom), Math.max(1, a.size * State.zoom));
+                const p = worldToScreen(a.x, a.y);
+                if (p.x < -30 || p.x > width + 30 || p.y < -30 || p.y > height + 30) return;
+                const r = Math.max(1.8, a.radius * State.zoom);
+                const isSel = a.id === State.selectedBodyId;
+                const isHov = a.id === State.hoveredBodyId;
+                drawAsteroidPolygon(a, p.x, p.y, r, isSel, isHov);
+
+                if (State.showLabels && (isSel || isHov || State.customMedia[a.id])) {
+                    ctx.fillStyle = isSel ? '#38bdf8' : '#fbbf24';
+                    ctx.font = '10px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(a.name, p.x, p.y + Math.max(r, 9) + 12);
+                }
             });
 
-            // 5. Celestial Bodies
+            // 5. Major Celestial Bodies & Named Asteroids
             sys.bodies.forEach(b => {
                 const p = worldToScreen(b.x, b.y);
-                const r = Math.max(3, b.radius * State.zoom);
+                const r = Math.max(3.5, b.radius * State.zoom);
+                const isSel = b.id === State.selectedBodyId;
+                const isHov = b.id === State.hoveredBodyId;
 
-                // Black Hole Accretion Disk & Lensing
                 if (b.isBlackHole) {
-                    const glow = ctx.createRadialGradient(p.x, p.y, r * 0.9, p.x, p.y, r * 3.2);
+                    const pulse = 1 + Math.sin(tSec * 2.5) * 0.05;
+                    const glow = ctx.createRadialGradient(p.x, p.y, r * 0.9, p.x, p.y, r * 3.4 * pulse);
                     glow.addColorStop(0, 'rgba(251, 146, 60, 0.95)');
                     glow.addColorStop(0.25, 'rgba(234, 88, 12, 0.55)');
-                    glow.addColorStop(0.6, 'rgba(139, 92, 246, 0.18)');
+                    glow.addColorStop(0.6, 'rgba(139, 92, 246, 0.2)');
                     glow.addColorStop(1, 'transparent');
                     ctx.fillStyle = glow;
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, r * 3.2, 0, Math.PI * 2);
+                    ctx.arc(p.x, p.y, r * 3.4 * pulse, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Tilted glowing accretion ring
                     ctx.save();
                     ctx.translate(p.x, p.y);
-                    ctx.rotate(-0.28);
-                    ctx.strokeStyle = 'rgba(253, 186, 116, 0.85)';
+                    ctx.rotate(-0.28 + Math.sin(tSec * 0.6) * 0.03);
+                    ctx.strokeStyle = 'rgba(253, 186, 116, 0.88)';
                     ctx.lineWidth = Math.max(2, 6 * State.zoom);
                     ctx.beginPath();
-                    ctx.ellipse(0, 0, r * 2.3, r * 0.65, 0, 0, Math.PI * 2);
+                    ctx.ellipse(0, 0, r * 2.35, r * 0.65, 0, 0, Math.PI * 2);
                     ctx.stroke();
                     ctx.restore();
 
-                    // Event Horizon
                     ctx.fillStyle = '#000000';
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
@@ -1477,66 +2346,109 @@
                     ctx.strokeStyle = '#fde68a';
                     ctx.lineWidth = 2;
                     ctx.stroke();
+                } else if (b.isAsteroid) {
+                    drawAsteroidPolygon(b, p.x, p.y, r, isSel, isHov);
                 } else {
-                    // Star Corona Glow
+                    // Animated Star Corona Glow
                     if (b.isStar) {
-                        const glow = ctx.createRadialGradient(p.x, p.y, r * 0.6, p.x, p.y, r * 3.2);
+                        const pulse = 1 + Math.sin(tSec * 2.1 + b.orbit) * 0.06;
+                        const glow = ctx.createRadialGradient(p.x, p.y, r * 0.6, p.x, p.y, r * 3.4 * pulse);
                         glow.addColorStop(0, b.color);
                         glow.addColorStop(0.35, b.color2 + '66');
                         glow.addColorStop(1, 'transparent');
                         ctx.fillStyle = glow;
                         ctx.beginPath();
-                        ctx.arc(p.x, p.y, r * 3.2, 0, Math.PI * 2);
+                        ctx.arc(p.x, p.y, r * 3.4 * pulse, 0, Math.PI * 2);
                         ctx.fill();
                     }
 
-                    // Saturn Ring (Back)
+                    // Saturn Ring (Back Half)
                     if (b.hasRing) {
                         ctx.save();
                         ctx.translate(p.x, p.y);
                         ctx.rotate(-0.35);
-                        ctx.strokeStyle = 'rgba(253, 230, 138, 0.55)';
-                        ctx.lineWidth = Math.max(2, 5 * State.zoom);
+                        ctx.strokeStyle = 'rgba(253, 230, 138, 0.52)';
+                        ctx.lineWidth = Math.max(2, 5.5 * State.zoom);
                         ctx.beginPath();
-                        ctx.ellipse(0, 0, r * 2.1, r * 0.6, 0, 0, Math.PI * 2);
+                        ctx.ellipse(0, 0, r * 2.15, r * 0.6, 0, Math.PI, Math.PI * 2);
                         ctx.stroke();
                         ctx.restore();
                     }
 
-                    // Planet Sphere Gradient
-                    const grad = ctx.createRadialGradient(p.x - r * 0.3, p.y - r * 0.3, r * 0.1, p.x, p.y, r);
-                    grad.addColorStop(0, b.color);
-                    grad.addColorStop(1, b.color2);
-                    ctx.fillStyle = grad;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-                    ctx.fill();
+                    const customImg = State.showCanvasTextures ? MediaVault.getPrimaryCanvasImage(b) : null;
+                    if (customImg) {
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                        ctx.clip();
+                        ctx.drawImage(customImg, p.x - r, p.y - r, r * 2, r * 2);
+                        ctx.restore();
+                    } else {
+                        // Dynamic Day/Night Lighting relative to Star
+                        const angleToStar = (!b.isStar && starBody) ? Math.atan2(starBody.y - b.y, starBody.x - b.x) : -Math.PI * 0.75;
+                        const lx = p.x + Math.cos(angleToStar) * r * 0.42;
+                        const ly = p.y + Math.sin(angleToStar) * r * 0.42;
+                        const grad = ctx.createRadialGradient(lx, ly, r * 0.1, p.x, p.y, r);
+                        grad.addColorStop(0, b.color);
+                        grad.addColorStop(0.85, b.color2);
+                        grad.addColorStop(1, b.isStar ? b.color2 : '#060a14');
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // Atmospheric Rim Glow for Planets
+                    if (!b.isStar && r > 5) {
+                        ctx.strokeStyle = b.color + '55';
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, r + 0.5, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
+
+                    // Saturn Ring (Front Half)
+                    if (b.hasRing) {
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(-0.35);
+                        ctx.strokeStyle = 'rgba(253, 230, 138, 0.78)';
+                        ctx.lineWidth = Math.max(2, 5.5 * State.zoom);
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, r * 2.15, r * 0.6, 0, 0, Math.PI);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
                 }
 
-                // Selection Reticle
-                if (b.id === State.selectedBodyId) {
-                    ctx.strokeStyle = '#38bdf8';
-                    ctx.lineWidth = 1.5;
-                    ctx.setLineDash([4, 4]);
+                // Rotating Selection / Hover Reticle
+                if (!b.isAsteroid && (isSel || isHov)) {
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(tSec * (isSel ? 0.9 : 1.5));
+                    ctx.strokeStyle = isSel ? '#38bdf8' : '#fbbf24';
+                    ctx.lineWidth = isSel ? 1.8 : 1.3;
+                    ctx.setLineDash([5, 4]);
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, r + 7, 0, Math.PI * 2);
+                    ctx.arc(0, 0, r + 7, 0, Math.PI * 2);
                     ctx.stroke();
-                    ctx.setLineDash([]);
+                    ctx.restore();
                 }
 
                 // Labels
                 if (State.showLabels) {
-                    ctx.fillStyle = b.id === State.selectedBodyId ? '#38bdf8' : 'rgba(226, 232, 240, 0.82)';
-                    ctx.font = '11px Inter, sans-serif';
+                    const hasMediaBadge = Boolean(State.customMedia[b.id] && State.customMedia[b.id].length > 0);
+                    ctx.fillStyle = isSel ? '#38bdf8' : (b.isAsteroid ? 'rgba(253, 224, 71, 0.85)' : 'rgba(226, 232, 240, 0.86)');
+                    ctx.font = isSel ? '600 11px Inter, sans-serif' : '11px Inter, sans-serif';
                     ctx.textAlign = 'center';
-                    ctx.fillText(b.name, p.x, p.y + r + 15);
+                    ctx.fillText(hasMediaBadge ? `📷 ${b.name}` : b.name, p.x, p.y + r + 15);
                 }
             });
 
             // 6. Spacecrafts & Trails
             State.spacecrafts.forEach(craft => {
                 if (craft.trail.length > 1) {
-                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.7)';
+                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
                     ctx.lineWidth = 2;
                     ctx.beginPath();
                     craft.trail.forEach((pt, idx) => {
@@ -1548,9 +2460,12 @@
                 }
                 const p = worldToScreen(craft.x, craft.y);
                 ctx.fillStyle = '#ffffff';
+                ctx.shadowColor = '#38bdf8';
+                ctx.shadowBlur = 10;
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
                 ctx.fill();
+                ctx.shadowBlur = 0;
             });
 
             // 7. Light-Signal Beam
@@ -1593,7 +2508,7 @@
             // 8. Sandbox Comets & Drag Arrow
             State.comets.forEach(c => {
                 if (c.trail.length > 1) {
-                    ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+                    ctx.strokeStyle = 'rgba(125, 211, 252, 0.58)';
                     ctx.lineWidth = 2.5;
                     ctx.beginPath();
                     c.trail.forEach((pt, idx) => {
@@ -1628,51 +2543,102 @@
             State.particles.forEach(pt => {
                 const sp = worldToScreen(pt.x, pt.y);
                 ctx.fillStyle = pt.color;
-                ctx.globalAlpha = Math.max(0, pt.life);
+                ctx.globalAlpha = Math.max(0, pt.life) * worldAlpha;
                 ctx.beginPath();
                 ctx.arc(sp.x, sp.y, pt.size, 0, Math.PI * 2);
                 ctx.fill();
             });
-            ctx.globalAlpha = 1;
+            ctx.globalAlpha = worldAlpha;
 
             // 10. Astronaut EVA Character
             if (State.mode === 'eva') {
                 const p = worldToScreen(State.eva.x, State.eva.y);
                 ctx.save();
                 ctx.translate(p.x, p.y);
-                // Jetpack flame
                 if (State.eva.fuel > 0 && (State.eva.keys.up || State.eva.keys.down || State.eva.keys.left || State.eva.keys.right)) {
                     ctx.fillStyle = '#38bdf8';
                     ctx.beginPath();
                     ctx.arc(0, 12, 4 + Math.random() * 3, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                // Suit body
                 ctx.fillStyle = '#f8fafc';
                 ctx.beginPath();
                 ctx.roundRect(-6, -8, 12, 16, 4);
                 ctx.fill();
-                // Helmet visor
                 ctx.fillStyle = '#f59e0b';
                 ctx.beginPath();
                 ctx.arc(0, -10, 6, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.restore();
             }
+
+            ctx.restore();
         }
 
         /* =========================================================
-           6. MAIN CANVAS INTERACTION (PAN, ZOOM, CLICK, SANDBOX)
+           7. MAIN CANVAS INTERACTION (INERTIAL PAN, CURSOR ZOOM, HOVER TOOLTIP)
            ========================================================= */
         let isDraggingCam = false;
         let lastMouseX = 0, lastMouseY = 0;
+        let lastMoveTime = 0;
         let mouseDownX = 0, mouseDownY = 0;
+
+        function hitTestBodyAtScreen(sx, sy) {
+            const w = screenToWorld(sx, sy);
+            // Check major bodies first, then belt asteroids
+            const all = getAllInteractiveObjects();
+            let best = null;
+            let bestDist = Infinity;
+            for (const b of all) {
+                const hitRadius = Math.max((b.isAsteroid ? 13 : 17) / State.zoom, b.radius + 7);
+                const d = Math.hypot(w.x - b.x, w.y - b.y);
+                if (d <= hitRadius && d < bestDist) {
+                    best = b;
+                    bestDist = d;
+                }
+            }
+            return best;
+        }
+
+        function updateTooltip(sx, sy) {
+            const tooltip = document.getElementById('space-tooltip');
+            if (State.launchSeqActive || State.dz.open || isDraggingCam || State.dragComet || !document.getElementById('lobby-screen').classList.contains('hidden')) {
+                tooltip.classList.add('hidden');
+                State.hoveredBodyId = null;
+                return;
+            }
+            const hit = hitTestBodyAtScreen(sx, sy);
+            if (!hit) {
+                tooltip.classList.add('hidden');
+                State.hoveredBodyId = null;
+                canvas.style.cursor = 'grab';
+                return;
+            }
+            State.hoveredBodyId = hit.id;
+            canvas.style.cursor = 'pointer';
+
+            const gallery = MediaVault.getGallery(hit);
+            document.getElementById('tooltip-thumb').src = gallery[0].src;
+            document.getElementById('tooltip-badge').textContent = hit.isAsteroid ? '☄️ TIỂU HÀNH TINH' : hit.type;
+            document.getElementById('tooltip-name').textContent = hit.name;
+            const customCount = (State.customMedia[hit.id] || []).length;
+            document.getElementById('tooltip-meta').textContent = customCount > 0
+                ? `${hit.au} AU • 📷 ${customCount} ảnh đã chèn`
+                : `${hit.au} AU • Nhấp để xem & chèn ảnh`;
+
+            const tx = Math.min(width - 255, sx + 16);
+            const ty = Math.min(height - 90, sy + 16);
+            tooltip.style.left = `${tx}px`;
+            tooltip.style.top = `${ty}px`;
+            tooltip.classList.remove('hidden');
+        }
 
         canvas.addEventListener('mousedown', e => {
             mouseDownX = e.clientX;
             mouseDownY = e.clientY;
             lastMouseX = e.clientX;
             lastMouseY = e.clientY;
+            lastMoveTime = performance.now();
 
             if (State.mode === 'sandbox') {
                 const w = screenToWorld(e.clientX, e.clientY);
@@ -1680,6 +2646,9 @@
                 return;
             }
             isDraggingCam = true;
+            State.camVx = 0;
+            State.camVy = 0;
+            canvas.style.cursor = 'grabbing';
         });
 
         window.addEventListener('mousemove', e => {
@@ -1689,13 +2658,25 @@
                 return;
             }
             if (isDraggingCam && State.mode !== 'eva') {
+                const now = performance.now();
+                const dtMs = Math.max(4, now - lastMoveTime);
                 const dx = e.clientX - lastMouseX;
                 const dy = e.clientY - lastMouseY;
-                State.camX -= dx / State.zoom;
-                State.camY -= dy / State.zoom;
+                const worldDx = -dx / State.zoom;
+                const worldDy = -dy / State.zoom;
+                State.camX += worldDx;
+                State.camY += worldDy;
+                // Record instantaneous velocity for smooth inertial glide on release
+                State.camVx = (worldDx / dtMs) * 1000 * 0.72;
+                State.camVy = (worldDy / dtMs) * 1000 * 0.72;
                 State.lockedBodyId = null;
+                State.zoomAnchorWorld = null;
                 lastMouseX = e.clientX;
                 lastMouseY = e.clientY;
+                lastMoveTime = now;
+                document.getElementById('space-tooltip').classList.add('hidden');
+            } else if (e.target === canvas) {
+                updateTooltip(e.clientX, e.clientY);
             }
         });
 
@@ -1719,19 +2700,12 @@
 
             if (isDraggingCam) {
                 isDraggingCam = false;
+                canvas.style.cursor = 'grab';
                 const moved = Math.hypot(e.clientX - mouseDownX, e.clientY - mouseDownY);
                 if (moved < 6) {
-                    // Click to select celestial body
-                    const w = screenToWorld(e.clientX, e.clientY);
-                    const sys = getCurrentSystem();
-                    let clicked = null;
-                    for (const b of sys.bodies) {
-                        const hitRadius = Math.max(16 / State.zoom, b.radius + 8);
-                        if (Math.hypot(w.x - b.x, w.y - b.y) <= hitRadius) {
-                            clicked = b;
-                            break;
-                        }
-                    }
+                    State.camVx = 0;
+                    State.camVy = 0;
+                    const clicked = hitTestBodyAtScreen(e.clientX, e.clientY);
                     if (clicked) {
                         selectBody(clicked.id, true);
                     }
@@ -1739,10 +2713,18 @@
             }
         });
 
+        canvas.addEventListener('mouseleave', () => {
+            document.getElementById('space-tooltip').classList.add('hidden');
+        });
+
         canvas.addEventListener('wheel', e => {
             e.preventDefault();
-            const factor = e.deltaY < 0 ? 1.15 : 0.87;
-            State.targetZoom = Math.max(0.25, Math.min(6.0, State.targetZoom * factor));
+            const factor = e.deltaY < 0 ? 1.18 : 0.85;
+            State.targetZoom = Math.max(0.22, Math.min(8.5, State.targetZoom * factor));
+            if (!State.lockedBodyId && State.mode !== 'eva') {
+                State.zoomAnchorScreen = { x: e.clientX, y: e.clientY };
+                State.zoomAnchorWorld = screenToWorld(e.clientX, e.clientY);
+            }
         }, { passive: false });
 
         // Keyboard controls for Astronaut EVA
@@ -1765,7 +2747,7 @@
         });
 
         /* =========================================================
-           7. DEEP-ZOOM 50x GIGAPIXEL VIEWER
+           8. DEEP-ZOOM 50x GIGAPIXEL VIEWER
            ========================================================= */
         const dzCanvas = document.getElementById('deepzoom-canvas');
         const dzCtx = dzCanvas.getContext('2d');
@@ -1777,14 +2759,12 @@
             bc.height = size;
             const bctx = bc.getContext('2d');
 
-            // Base fill
             const grad = bctx.createLinearGradient(0, 0, size, size);
             grad.addColorStop(0, body.color);
             grad.addColorStop(1, body.color2);
             bctx.fillStyle = grad;
             bctx.fillRect(0, 0, size, size);
 
-            // Seeded pseudo-random
             let seed = body.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0) * 137;
             const rand = () => {
                 seed = (seed * 16807) % 2147483647;
@@ -1792,18 +2772,15 @@
             };
 
             if (body.surfaceType === 'gas') {
-                // Cloud bands & storms
                 for (let y = 0; y < size; y += 14) {
                     bctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.14)';
                     bctx.fillRect(0, y, size, 8 + rand() * 14);
                 }
-                // Great storm vortex
                 bctx.fillStyle = 'rgba(234, 88, 12, 0.55)';
                 bctx.beginPath();
                 bctx.ellipse(size * 0.55, size * 0.58, 95, 52, 0.1, 0, Math.PI * 2);
                 bctx.fill();
             } else if (body.surfaceType === 'earth') {
-                // Continents & clouds
                 for (let i = 0; i < 38; i++) {
                     bctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.25)' : 'rgba(34, 197, 94, 0.48)';
                     bctx.beginPath();
@@ -1811,7 +2788,6 @@
                     bctx.fill();
                 }
             } else if (body.surfaceType === 'ice') {
-                // Ice cracks
                 bctx.strokeStyle = 'rgba(224, 242, 254, 0.45)';
                 for (let i = 0; i < 60; i++) {
                     bctx.lineWidth = rand() * 2.5 + 0.5;
@@ -1828,7 +2804,7 @@
             } else if (body.surfaceType === 'blackhole') {
                 bctx.fillStyle = '#02040a';
                 bctx.fillRect(0, 0, size, size);
-                const g = bctx.createRadialGradient(size/2, size/2, 90, size/2, size/2, 460);
+                const g = bctx.createRadialGradient(size / 2, size / 2, 90, size / 2, size / 2, 460);
                 g.addColorStop(0, '#000000');
                 g.addColorStop(0.22, '#000000');
                 g.addColorStop(0.32, '#fde047');
@@ -1838,12 +2814,11 @@
                 bctx.fillStyle = g;
                 bctx.fillRect(0, 0, size, size);
             } else {
-                // Rocky craters & ridges
                 for (let i = 0; i < 160; i++) {
                     const cx = rand() * size;
                     const cy = rand() * size;
                     const cr = rand() * 36 + 4;
-                    bctx.fillStyle = 'rgba(0,0,0,0.22)';
+                    bctx.fillStyle = 'rgba(0,0,0,0.24)';
                     bctx.beginPath();
                     bctx.arc(cx, cy, cr, 0, Math.PI * 2);
                     bctx.fill();
@@ -1853,7 +2828,6 @@
                 }
             }
 
-            // Fine gigapixel grain
             for (let i = 0; i < 2400; i++) {
                 bctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)';
                 bctx.fillRect(rand() * size, rand() * size, 2, 2);
@@ -1873,7 +2847,19 @@
             State.dz.customImageDataUrl = null;
             State.dz.notes = [];
 
-            // Generate 3 hidden scientific anomalies
+            // Automatically sync any custom real image inserted for this asteroid/planet!
+            const savedList = State.customMedia[body.id];
+            if (savedList && savedList.length > 0) {
+                const activeMedia = savedList[Math.min(State.inspectorPhotoIndex, savedList.length - 1)] || savedList[0];
+                const img = new Image();
+                if (!activeMedia.src.startsWith('data:')) img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    State.dz.customImage = img;
+                    State.dz.customImageDataUrl = activeMedia.src;
+                };
+                img.src = activeMedia.src;
+            }
+
             State.dz.anomalies = ANOMALY_TEMPLATES.map((tpl, idx) => ({
                 id: idx,
                 x: (Math.random() - 0.5) * 620,
@@ -1934,7 +2920,6 @@
             dzCtx.drawImage(source, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
             dzCtx.filter = 'none';
 
-            // Draw Scientific Anomalies
             State.dz.anomalies.forEach(an => {
                 if (State.dz.radarActive || an.found) {
                     dzCtx.strokeStyle = an.found ? '#34d399' : '#fbbf24';
@@ -1950,7 +2935,6 @@
                 }
             });
 
-            // Draw User Annotations
             State.dz.notes.forEach(n => {
                 dzCtx.fillStyle = '#38bdf8';
                 dzCtx.strokeStyle = '#ffffff';
@@ -1963,10 +2947,8 @@
 
             dzCtx.restore();
 
-            // Draw Rotating Radar Sweep Overlay
             if (State.dz.radarActive) {
                 State.dz.radarAngle = (State.dz.radarAngle + 0.03) % (Math.PI * 2);
-                const sector = Math.floor(State.dz.radarAngle / (Math.PI * 2));
                 if (State.dz.radarAngle < 0.04 && State.dz.lastPingSector !== 1) {
                     AudioEngine.playSonarPing();
                     State.dz.lastPingSector = 1;
@@ -1998,13 +2980,11 @@
                 dzCtx.restore();
             }
 
-            // Update coordinates readout
             const lat = (-State.dz.panY / (380 * State.dz.zoom) * 90).toFixed(2);
             const lon = (State.dz.panX / (380 * State.dz.zoom) * 180).toFixed(2);
             document.getElementById('dz-coords').textContent = `TỌA ĐỘ: ${lat}°N, ${lon}°E • PHÓNG ĐẠI: ${State.dz.zoom.toFixed(1)}x`;
         }
 
-        // Deep-Zoom Mouse Interaction
         let dzDragging = false, dzStartX = 0, dzStartY = 0, dzDownX = 0, dzDownY = 0;
         dzCanvas.addEventListener('mousedown', e => {
             dzDragging = true;
@@ -2026,7 +3006,6 @@
                 const mx = (e.clientX - rect.left - dzCanvas.width / 2 - State.dz.panX) / State.dz.zoom;
                 const my = (e.clientY - rect.top - dzCanvas.height / 2 - State.dz.panY) / State.dz.zoom;
 
-                // Check click on anomaly
                 if (State.dz.radarActive) {
                     for (const an of State.dz.anomalies) {
                         if (!an.found && Math.hypot(mx - an.x, my - an.y) < 22 / State.dz.zoom) {
@@ -2039,7 +3018,6 @@
                     }
                 }
 
-                // Add Annotation if annotateMode is active
                 if (State.dz.annotateMode) {
                     State.dz.pendingNotePos = { x: mx, y: my };
                     document.getElementById('note-title-input').value = '';
@@ -2093,16 +3071,46 @@
         }
 
         /* =========================================================
-           8. UI CONTROLLER & EVENT BINDINGS
+           9. UI CONTROLLER, PHOTO GALLERY & LAUNCH SEQUENCE
            ========================================================= */
-        function selectBody(id, lock = false) {
+        function selectBody(id, lock = false, silent = false) {
             const b = getBodyById(id);
             if (!b) return;
             State.selectedBodyId = id;
-            if (lock) State.lockedBodyId = id;
+            State.inspectorPhotoIndex = 0;
+            if (lock) {
+                State.lockedBodyId = id;
+                if (b.isAsteroid && State.zoom < 1.35) {
+                    State.targetZoom = 1.65;
+                }
+            }
             updateInspector(b);
             updateWeightCalculator();
-            AudioEngine.playTone(580, 0.07, 'sine', 0.05);
+            if (!silent) {
+                AudioEngine.playTone(b.isAsteroid ? 720 : 580, 0.07, 'sine', 0.05);
+            }
+        }
+
+        function updateInspectorMedia(b) {
+            const gallery = MediaVault.getGallery(b);
+            if (State.inspectorPhotoIndex >= gallery.length) State.inspectorPhotoIndex = 0;
+            if (State.inspectorPhotoIndex < 0) State.inspectorPhotoIndex = gallery.length - 1;
+            const current = gallery[State.inspectorPhotoIndex];
+
+            document.getElementById('insp-photo-img').src = current.src;
+            document.getElementById('insp-photo-caption').textContent = current.caption;
+            document.getElementById('insp-photo-counter').textContent = `${State.inspectorPhotoIndex + 1} / ${gallery.length}`;
+
+            const tag = document.getElementById('insp-photo-tag');
+            tag.textContent = current.isCustom ? '📷 ẢNH THỰC TẾ ĐÃ CHÈN' : '🔭 ẢNH MÔ PHỎNG KÍNH VIỄN VỌNG';
+            tag.className = current.isCustom
+                ? 'absolute top-2 left-2 px-2 py-0.5 rounded-md bg-emerald-950/85 border border-emerald-400/50 text-[10px] font-mono-tech text-emerald-300 backdrop-blur-sm'
+                : 'absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/80 border border-sky-400/40 text-[10px] font-mono-tech text-sky-300 backdrop-blur-sm';
+
+            document.getElementById('btn-insp-del-photo').classList.toggle('hidden', !current.isCustom);
+            const showArrows = gallery.length > 1;
+            document.getElementById('btn-photo-prev').classList.toggle('hidden', !showArrows);
+            document.getElementById('btn-photo-next').classList.toggle('hidden', !showArrows);
         }
 
         function updateInspector(b) {
@@ -2115,6 +3123,8 @@
             document.getElementById('insp-period').textContent = b.period;
             document.getElementById('insp-badge').style.background = `radial-gradient(circle at 30% 30%, ${b.color}, ${b.color2})`;
             document.getElementById('calc-body-name').textContent = b.name;
+
+            updateInspectorMedia(b);
         }
 
         function updateWeightCalculator() {
@@ -2123,7 +3133,7 @@
             const earthWeight = parseFloat(document.getElementById('calc-earth-weight').value) || 65;
             const gRatio = b.gravity / 9.81;
             const targetWeight = earthWeight * gRatio;
-            const earthJump = 0.5; // 0.5m average vertical jump on Earth
+            const earthJump = 0.5;
             const targetJump = gRatio > 0 ? Math.min(999, earthJump / gRatio) : 0;
 
             document.getElementById('calc-result-weight').textContent = `${targetWeight.toFixed(1)} kg`;
@@ -2152,27 +3162,47 @@
             document.getElementById('size-ratio-text').textContent = `Tỷ lệ đường kính (${bA.name} / ${bB.name}): ${ratio}x`;
         }
 
+        function renderExploreList() {
+            const list = document.getElementById('explore-body-list');
+            const sys = getCurrentSystem();
+            const all = [...sys.bodies, ...State.asteroids.slice(0, 24)];
+            const filtered = all.filter(b => {
+                if (State.exploreFilter === 'asteroid') return Boolean(b.isAsteroid);
+                if (State.exploreFilter === 'major') return !b.isAsteroid;
+                return true;
+            });
+
+            document.getElementById('explore-list-count').textContent = filtered.length;
+            list.innerHTML = '';
+            filtered.forEach(b => {
+                const hasCustom = (State.customMedia[b.id] || []).length > 0;
+                const btn = document.createElement('button');
+                btn.className = 'w-full hud-btn px-2.5 py-1.5 rounded-xl text-xs flex items-center justify-between gap-2';
+                btn.innerHTML = `
+                    <span class="flex items-center gap-2 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${b.color}"></span>
+                        <span class="truncate">${b.isAsteroid ? '☄️ ' : ''}${b.name}</span>
+                    </span>
+                    <span class="text-[10px] text-slate-400 flex-shrink-0">
+                        ${hasCustom ? '📷 ' : ''}${b.au ? b.au + ' AU' : 'Tâm'}
+                    </span>`;
+                btn.onclick = () => selectBody(b.id, true);
+                list.appendChild(btn);
+            });
+        }
+
         function updateSystemUI() {
             const sys = getCurrentSystem();
             document.getElementById('hud-system-subtitle').textContent = sys.name;
+            renderExploreList();
 
-            // Populate Explore List & Dropdowns
-            const list = document.getElementById('explore-body-list');
             const selOrig = document.getElementById('launch-origin');
             const selTarg = document.getElementById('launch-target');
             const selA = document.getElementById('compare-body-a');
             const selB = document.getElementById('compare-body-b');
-
-            list.innerHTML = '';
             [selOrig, selTarg, selA, selB].forEach(s => s.innerHTML = '');
 
-            sys.bodies.forEach((b, idx) => {
-                const btn = document.createElement('button');
-                btn.className = 'w-full hud-btn px-2.5 py-1.5 rounded-xl text-xs flex items-center justify-between';
-                btn.innerHTML = `<span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:${b.color}"></span>${b.name}</span><span class="text-[10px] text-slate-400">${b.au ? b.au + ' AU' : 'Tâm'}</span>`;
-                btn.onclick = () => selectBody(b.id, true);
-                list.appendChild(btn);
-
+            sys.bodies.forEach(b => {
                 [selOrig, selTarg, selA, selB].forEach(s => {
                     const opt = document.createElement('option');
                     opt.value = b.id;
@@ -2199,13 +3229,168 @@
             document.querySelectorAll('.mode-panel').forEach(p => p.classList.add('hidden'));
             document.getElementById(`panel-mode-${mode}`).classList.remove('hidden');
 
-            // Toggle EVA Visor
             document.getElementById('eva-visor-overlay').classList.toggle('hidden', mode !== 'eva');
             if (mode === 'eva') {
                 State.lockedBodyId = null;
                 showToast('👨‍🚀 Đã kích hoạt chế độ Phi hành gia EVA! Dùng WASD hoặc mũi tên để bay.', 'info');
             }
             AudioEngine.playTone(460, 0.08, 'sine', 0.05);
+        }
+
+        // Cinematic Pre-Flight & Hyperspace Jump Sequence
+        function triggerMiniSystemWarp(newSystemKey) {
+            AudioEngine.playWarpJump();
+            State.warpFactor = 0.85;
+            const flash = document.getElementById('warp-flash');
+            flash.classList.remove('bg-sky-300/0');
+            flash.classList.add('bg-sky-300/25');
+            setTimeout(() => {
+                State.currentSystemKey = newSystemKey;
+                initSystemEntities(true);
+                flash.classList.remove('bg-sky-300/25');
+                flash.classList.add('bg-sky-300/0');
+                const start = performance.now();
+                function decayWarp(now) {
+                    const p = Math.min(1, (now - start) / 750);
+                    State.warpFactor = 0.85 * (1 - p);
+                    if (p < 1) requestAnimationFrame(decayWarp);
+                    else State.warpFactor = 0;
+                }
+                requestAnimationFrame(decayWarp);
+            }, 220);
+        }
+
+        function finishLaunchSequence(startMode) {
+            State.launchSeqActive = false;
+            State.warpFactor = 0;
+            document.getElementById('launch-sequence-overlay').classList.add('hidden');
+            document.getElementById('preflight-console').classList.remove('hidden', 'warp-shake');
+            document.getElementById('warp-tunnel-banner').classList.add('hidden');
+
+            const hud = document.getElementById('main-hud');
+            hud.classList.remove('hidden');
+            document.getElementById('hud-topbar').classList.add('hud-enter-top');
+            document.getElementById('left-panel').classList.add('hud-enter-left');
+            document.getElementById('right-panel').classList.add('hud-enter-right');
+            document.getElementById('hud-bottombar').classList.add('hud-enter-bottom');
+
+            document.getElementById('btn-toggle-audio').textContent = AudioEngine.audioEnabled ? '🔊' : '🔇';
+            document.getElementById('btn-toggle-voice').textContent = AudioEngine.voiceEnabled ? '🎙️' : '🚫';
+
+            switchMode(startMode);
+            const sys = getCurrentSystem();
+            AudioEngine.speak(`Chào mừng chỉ huy đã đến ${sys.name}. Các cảm biến tiểu hành tinh và kính hiển vi Gigapixel đã sẵn sàng.`);
+        }
+
+        function runLaunchSequence(startMode, systemKey, shipName) {
+            State.currentSystemKey = systemKey;
+            document.getElementById('system-selector').value = systemKey;
+            initSystemEntities(true);
+
+            const useWarp = document.getElementById('lobby-warp-toggle').checked;
+            if (!useWarp) {
+                finishLaunchSequence(startMode);
+                return;
+            }
+
+            State.launchSeqActive = true;
+            State.launchSeqAborted = false;
+
+            const overlay = document.getElementById('launch-sequence-overlay');
+            const consoleEl = document.getElementById('preflight-console');
+            const tunnelBanner = document.getElementById('warp-tunnel-banner');
+            const countdownEl = document.getElementById('prep-countdown');
+            const titleEl = document.getElementById('prep-status-title');
+            const barEl = document.getElementById('prep-progress-bar');
+            const phaseBadge = document.getElementById('prep-phase-badge');
+            const items = document.querySelectorAll('#prep-checklist .prep-item');
+
+            document.getElementById('prep-ship-label').textContent = `VESSEL: ${shipName}`;
+            document.getElementById('warp-dest-title').textContent = getCurrentSystem().name;
+
+            // Reset checklist state
+            items.forEach((it, idx) => {
+                it.classList.remove('text-emerald-300');
+                it.classList.add('text-slate-400');
+                const tag = it.querySelector('.status-tag');
+                tag.textContent = idx === 0 ? 'ĐANG KIỂM TRA...' : 'CHỜ';
+                tag.className = idx === 0 ? 'status-tag text-amber-400' : 'status-tag text-slate-500';
+            });
+            barEl.style.width = '8%';
+            countdownEl.textContent = 'T-3';
+            phaseBadge.textContent = 'PRE-FLIGHT CHECK';
+            titleEl.textContent = 'ĐANG KHỞI ĐỘNG HỆ THỐNG ĐỊNH VỊ';
+            consoleEl.classList.remove('hidden', 'warp-shake');
+            tunnelBanner.classList.add('hidden');
+            overlay.classList.remove('hidden');
+
+            AudioEngine.speak('Bắt đầu quy trình chuẩn bị hành trình. Kích hoạt động cơ bước nhảy.');
+
+            const checkSteps = [
+                { delay: 420, count: 'T-3', bar: '28%', idx: 0, title: 'ĐANG NẠP NĂNG LƯỢNG LÒ PHẢN ỨNG' },
+                { delay: 880, count: 'T-2', bar: '55%', idx: 1, title: 'HIỆU CHUẨN KÍNH HIỂN VI 50X' },
+                { delay: 1340, count: 'T-1', bar: '82%', idx: 2, title: 'KHÓA QUỸ ĐẠO TIỂU HÀNH TINH' },
+                { delay: 1800, count: 'IGNITE', bar: '100%', idx: 3, title: 'SẴN SÀNG BƯỚC NHẢY KHÔNG GIAN!' }
+            ];
+
+            checkSteps.forEach(step => {
+                setTimeout(() => {
+                    if (State.launchSeqAborted) return;
+                    countdownEl.textContent = step.count;
+                    barEl.style.width = step.bar;
+                    titleEl.textContent = step.title;
+                    AudioEngine.playTone(step.idx === 3 ? 880 : 540 + step.idx * 90, 0.09, 'triangle', 0.07);
+
+                    const item = items[step.idx];
+                    if (item) {
+                        item.classList.remove('text-slate-400');
+                        item.classList.add('text-emerald-300');
+                        const tag = item.querySelector('.status-tag');
+                        tag.textContent = '✓ HOÀN TẤT';
+                        tag.className = 'status-tag text-emerald-400 font-semibold';
+                    }
+                    const nextItem = items[step.idx + 1];
+                    if (nextItem) {
+                        const nTag = nextItem.querySelector('.status-tag');
+                        nTag.textContent = 'ĐANG KIỂM TRA...';
+                        nTag.className = 'status-tag text-amber-400';
+                    }
+                    if (step.idx === 3) {
+                        phaseBadge.textContent = 'IGNITION';
+                        consoleEl.classList.add('warp-shake');
+                    }
+                }, step.delay);
+            });
+
+            // Stage 2: Hyperspace Warp Tunnel
+            setTimeout(() => {
+                if (State.launchSeqAborted) return;
+                consoleEl.classList.add('hidden');
+                tunnelBanner.classList.remove('hidden');
+                AudioEngine.playWarpJump();
+
+                const warpStart = performance.now();
+                function animateWarpIn(now) {
+                    if (State.launchSeqAborted) return;
+                    const p = Math.min(1, (now - warpStart) / 1400);
+                    // Bell curve: accelerate to 1.0 then decelerate smoothly
+                    State.warpFactor = p < 0.5 ? (p * 2) : (1 - (p - 0.5) * 2);
+                    if (p < 0.55) {
+                        requestAnimationFrame(animateWarpIn);
+                    } else {
+                        tunnelBanner.classList.add('hidden');
+                        const flash = document.getElementById('warp-flash');
+                        flash.classList.remove('bg-sky-300/0');
+                        flash.classList.add('bg-sky-200/20');
+                        setTimeout(() => {
+                            flash.classList.remove('bg-sky-200/20');
+                            flash.classList.add('bg-sky-300/0');
+                        }, 240);
+                        finishLaunchSequence(startMode);
+                    }
+                }
+                requestAnimationFrame(animateWarpIn);
+            }, 2250);
         }
 
         // Guided Tour Logic
@@ -2215,7 +3400,7 @@
             if (State.currentSystemKey !== step.system) {
                 State.currentSystemKey = step.system;
                 document.getElementById('system-selector').value = step.system;
-                initSystemEntities();
+                initSystemEntities(true);
             }
             selectBody(step.bodyId, true);
             State.targetZoom = 1.65;
@@ -2232,9 +3417,8 @@
         }
 
         /* =========================================================
-           9. WIRE UP ALL DOM EVENTS
+           10. WIRE UP ALL DOM EVENTS
            ========================================================= */
-        // Lobby mode selection
         let lobbyStartMode = 'explore';
         document.querySelectorAll('.lobby-mode-btn').forEach(btn => {
             btn.onclick = () => {
@@ -2244,33 +3428,48 @@
             };
         });
 
-        // Start Journey Button
+        // Start Journey Button -> Launches Pre-Flight & Warp Sequence!
         document.getElementById('btn-start-journey').onclick = () => {
             AudioEngine.audioEnabled = document.getElementById('lobby-audio-toggle').checked;
             AudioEngine.voiceEnabled = document.getElementById('lobby-voice-toggle').checked;
             AudioEngine.init();
 
+            const chosenSystem = document.getElementById('lobby-system-select').value;
+            const chosenShip = document.getElementById('lobby-ship-select').value;
+
             const lobby = document.getElementById('lobby-screen');
             lobby.style.opacity = '0';
-            setTimeout(() => lobby.classList.add('hidden'), 650);
-            document.getElementById('main-hud').classList.remove('hidden');
+            lobby.style.transform = 'scale(1.04)';
+            setTimeout(() => lobby.classList.add('hidden'), 550);
 
-            document.getElementById('btn-toggle-audio').textContent = AudioEngine.audioEnabled ? '🔊' : '🔇';
-            document.getElementById('btn-toggle-voice').textContent = AudioEngine.voiceEnabled ? '🎙️' : '🚫';
+            runLaunchSequence(lobbyStartMode, chosenSystem, chosenShip);
+        };
 
-            switchMode(lobbyStartMode);
-            AudioEngine.speak('Chào mừng phi hành gia đến với hệ thống khám phá vũ trụ NASA Eyes to the Sky. Mọi hệ thống định vị đã sẵn sàng.');
+        document.getElementById('btn-skip-launch').onclick = () => {
+            State.launchSeqAborted = true;
+            finishLaunchSequence(lobbyStartMode);
         };
 
         // Top Bar Controls
         document.getElementById('system-selector').onchange = e => {
-            State.currentSystemKey = e.target.value;
-            initSystemEntities();
-            AudioEngine.playTone(500, 0.12, 'triangle', 0.06);
+            triggerMiniSystemWarp(e.target.value);
         };
 
         document.querySelectorAll('.mode-tab').forEach(btn => {
             btn.onclick = () => switchMode(btn.dataset.mode);
+        });
+
+        document.querySelectorAll('.body-filter-btn').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.body-filter-btn').forEach(b => {
+                    b.classList.remove('bg-sky-500/25', 'text-sky-200', 'font-medium');
+                    b.classList.add('text-slate-400');
+                });
+                btn.classList.add('bg-sky-500/25', 'text-sky-200', 'font-medium');
+                btn.classList.remove('text-slate-400');
+                State.exploreFilter = btn.dataset.filter;
+                renderExploreList();
+            };
         });
 
         document.getElementById('btn-toggle-left').onclick = () => {
@@ -2294,13 +3493,12 @@
         };
 
         // Overlay Toggles
-        const overlayMap = [
+        [
             ['toggle-grid', 'showGrid'],
             ['toggle-habitable', 'showHabitable'],
             ['toggle-orbits', 'showOrbits'],
             ['toggle-labels', 'showLabels']
-        ];
-        overlayMap.forEach(([id, prop]) => {
+        ].forEach(([id, prop]) => {
             document.getElementById(id).onclick = e => {
                 State[prop] = !State[prop];
                 e.currentTarget.classList.toggle('active', State[prop]);
@@ -2311,9 +3509,146 @@
             State.lockedBodyId = null;
             State.camX = 0;
             State.camY = 0;
-            State.targetZoom = Math.min(1.0, Math.min(width, height) / 920);
+            State.camVx = 0;
+            State.camVy = 0;
+            State.targetZoom = Math.min(1.02, Math.min(width, height) / 900);
         };
         document.getElementById('btn-unlock-camera').onclick = () => { State.lockedBodyId = null; };
+
+        // Inspector Real Image Upload, URL, Drag-Drop, Carousel & Lightbox
+        document.getElementById('insp-file-upload').onchange = e => {
+            const files = Array.from(e.target.files || []);
+            const body = getBodyById(State.selectedBodyId);
+            if (!body || files.length === 0) return;
+            files.forEach(file => {
+                processImageFile(file, (dataUrl, name) => {
+                    MediaVault.addMedia(body.id, dataUrl, name);
+                    State.inspectorPhotoIndex = 0;
+                    updateInspectorMedia(body);
+                    renderExploreList();
+                    showToast(`📸 Đã chèn ảnh thực tế cho ${body.name}!`, 'success');
+                });
+            });
+            e.target.value = '';
+        };
+
+        document.getElementById('btn-toggle-url-bar').onclick = () => {
+            document.getElementById('insp-url-box').classList.toggle('hidden');
+        };
+
+        document.getElementById('btn-insp-add-url').onclick = () => {
+            const url = document.getElementById('insp-url-input').value.trim();
+            const caption = document.getElementById('insp-caption-input').value.trim();
+            const body = getBodyById(State.selectedBodyId);
+            if (!url || !body) return;
+
+            const testImg = new Image();
+            testImg.crossOrigin = 'anonymous';
+            testImg.onload = () => {
+                MediaVault.addMedia(body.id, url, caption || `Ảnh ${body.name}`);
+                State.inspectorPhotoIndex = 0;
+                updateInspectorMedia(body);
+                renderExploreList();
+                document.getElementById('insp-url-input').value = '';
+                document.getElementById('insp-caption-input').value = '';
+                document.getElementById('insp-url-box').classList.add('hidden');
+                showToast(`🖼️ Đã gắn ảnh URL cho ${body.name}!`, 'success');
+            };
+            testImg.onerror = () => {
+                // Retry without anonymous CORS in case server serves image normally
+                const fallbackImg = new Image();
+                fallbackImg.onload = () => {
+                    MediaVault.addMedia(body.id, url, caption || `Ảnh ${body.name}`);
+                    State.inspectorPhotoIndex = 0;
+                    updateInspectorMedia(body);
+                    renderExploreList();
+                    document.getElementById('insp-url-input').value = '';
+                    document.getElementById('insp-caption-input').value = '';
+                    document.getElementById('insp-url-box').classList.add('hidden');
+                    showToast(`🖼️ Đã gắn ảnh URL cho ${body.name}!`, 'success');
+                };
+                fallbackImg.onerror = () => showToast('Không thể tải ảnh từ URL này. Hãy kiểm tra lại đường dẫn!', 'warn');
+                fallbackImg.src = url;
+            };
+            testImg.src = url;
+        };
+
+        // Drag & Drop image onto Inspector Photo Card
+        const dropZone = document.getElementById('insp-media-dropzone');
+        ['dragenter', 'dragover'].forEach(ev => {
+            dropZone.addEventListener(ev, e => {
+                e.preventDefault();
+                dropZone.classList.add('drop-active');
+            });
+        });
+        ['dragleave', 'drop'].forEach(ev => {
+            dropZone.addEventListener(ev, e => {
+                e.preventDefault();
+                dropZone.classList.remove('drop-active');
+            });
+        });
+        dropZone.addEventListener('drop', e => {
+            const body = getBodyById(State.selectedBodyId);
+            const files = Array.from(e.dataTransfer.files || []).filter(f => f.type.startsWith('image/'));
+            if (!body || files.length === 0) return;
+            files.forEach(file => {
+                processImageFile(file, (dataUrl, name) => {
+                    MediaVault.addMedia(body.id, dataUrl, name);
+                    State.inspectorPhotoIndex = 0;
+                    updateInspectorMedia(body);
+                    renderExploreList();
+                    showToast(`📸 Đã kéo thả ảnh vào ${body.name}!`, 'success');
+                });
+            });
+        });
+
+        document.getElementById('btn-photo-prev').onclick = () => {
+            const body = getBodyById(State.selectedBodyId);
+            if (!body) return;
+            State.inspectorPhotoIndex -= 1;
+            updateInspectorMedia(body);
+        };
+        document.getElementById('btn-photo-next').onclick = () => {
+            const body = getBodyById(State.selectedBodyId);
+            if (!body) return;
+            State.inspectorPhotoIndex += 1;
+            updateInspectorMedia(body);
+        };
+        document.getElementById('btn-insp-del-photo').onclick = () => {
+            const body = getBodyById(State.selectedBodyId);
+            if (!body) return;
+            const gallery = MediaVault.getGallery(body);
+            const cur = gallery[State.inspectorPhotoIndex];
+            if (cur && cur.isCustom) {
+                MediaVault.removeMedia(body.id, State.inspectorPhotoIndex);
+                State.inspectorPhotoIndex = 0;
+                updateInspectorMedia(body);
+                renderExploreList();
+                showToast('🗑️ Đã xóa ảnh tùy chỉnh.', 'info');
+            }
+        };
+
+        document.getElementById('toggle-canvas-texture').onchange = e => {
+            State.showCanvasTextures = e.target.checked;
+        };
+
+        function openLightbox() {
+            const body = getBodyById(State.selectedBodyId);
+            if (!body) return;
+            const gallery = MediaVault.getGallery(body);
+            const cur = gallery[State.inspectorPhotoIndex] || gallery[0];
+            document.getElementById('lightbox-title').textContent = body.name;
+            document.getElementById('lightbox-subtitle').textContent = body.type;
+            document.getElementById('lightbox-img').src = cur.src;
+            document.getElementById('lightbox-caption').textContent = cur.caption;
+            document.getElementById('lightbox-counter').textContent = `${State.inspectorPhotoIndex + 1} / ${gallery.length}`;
+            document.getElementById('photo-lightbox').classList.remove('hidden');
+        }
+        document.getElementById('btn-insp-fullscreen').onclick = openLightbox;
+        document.getElementById('insp-photo-img').onclick = openLightbox;
+        document.getElementById('btn-close-lightbox').onclick = () => {
+            document.getElementById('photo-lightbox').classList.add('hidden');
+        };
 
         // Time Warp Controls
         document.getElementById('btn-time-play').onclick = e => {
@@ -2455,7 +3790,6 @@
             if (State.dz.annotateMode) showToast('📌 Nhấp vào vị trí bất kỳ trên bề mặt để ghim ghi chú.', 'info');
         };
 
-        // Note Modal Save/Cancel
         document.getElementById('btn-note-cancel').onclick = () => {
             document.getElementById('note-modal').classList.add('hidden');
         };
@@ -2475,21 +3809,23 @@
             document.getElementById('note-modal').classList.add('hidden');
         };
 
-        // Custom Image Upload & URL
         document.getElementById('dz-file-upload').onchange = e => {
             const file = e.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = ev => {
+            processImageFile(file, (dataUrl, name) => {
                 const img = new Image();
                 img.onload = () => {
                     State.dz.customImage = img;
-                    State.dz.customImageDataUrl = ev.target.result;
-                    showToast('🖼️ Đã áp ảnh tùy chỉnh lên bề mặt Deep-Zoom!', 'success');
+                    State.dz.customImageDataUrl = dataUrl;
+                    if (State.dz.body) {
+                        MediaVault.addMedia(State.dz.body.id, dataUrl, name);
+                        updateInspectorMedia(State.dz.body);
+                        renderExploreList();
+                    }
+                    showToast('🖼️ Đã áp ảnh tùy chỉnh lên bề mặt Deep-Zoom & lưu vào kho ảnh!', 'success');
                 };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
+                img.src = dataUrl;
+            });
         };
         document.getElementById('btn-dz-load-url').onclick = () => {
             const url = document.getElementById('dz-url-input').value.trim();
@@ -2499,6 +3835,11 @@
             img.onload = () => {
                 State.dz.customImage = img;
                 State.dz.customImageDataUrl = url;
+                if (State.dz.body) {
+                    MediaVault.addMedia(State.dz.body.id, url, `Ảnh Deep-Zoom ${State.dz.body.name}`);
+                    updateInspectorMedia(State.dz.body);
+                    renderExploreList();
+                }
                 showToast('🖼️ Đã tải ảnh từ URL thành công!', 'success');
             };
             img.onerror = () => showToast('Không thể tải ảnh từ URL này (có thể bị chặn CORS).', 'warn');
@@ -2510,7 +3851,6 @@
             showToast('↺ Đã khôi phục bề mặt mặc định.', 'info');
         };
 
-        // Export & Import JSON
         document.getElementById('btn-dz-export').onclick = () => {
             const payload = {
                 bodyId: State.dz.body ? State.dz.body.id : 'unknown',
@@ -2558,7 +3898,7 @@
         };
 
         /* =========================================================
-           10. MAIN ANIMATION LOOP
+           11. MAIN ANIMATION LOOP
            ========================================================= */
         let lastTime = performance.now();
         function animate(now) {
@@ -2566,14 +3906,15 @@
             lastTime = now;
 
             updatePhysics(dt);
-            renderMainCanvas();
+            renderMainCanvas(now);
             if (State.dz.open) renderDeepZoom();
 
             requestAnimationFrame(animate);
         }
 
         window.onload = () => {
-            initSystemEntities();
+            MediaVault.load();
+            initSystemEntities(false);
             requestAnimationFrame(animate);
         };
     })();
